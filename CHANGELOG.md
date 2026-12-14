@@ -1,5 +1,41 @@
 # Changelog
 
+## 2026.12.14.4
+
+- New in Scarlet Monastery - Graveyard: Trash, 1 item.
+- New loot: 25 items.
+  - Wailing Caverns, Lord Serpentis: Waylaid Crate: Journeyman Fabrics (248705)
+  - Wailing Caverns, Shared: Plans: Crusader's Chain Shirt (251344)
+  - Shadowfang Keep, Shared: Plans: Crusader's Chain Shirt (251344)
+  - Scarlet Monastery - Graveyard, Bloodmage Thalnos: Plans: Protector's Chain Helm (251352)
+  - Scarlet Monastery - Graveyard, Bloodmage Thalnos: Scorching Wand (5213)
+  - Blackrock Depths, Emperor Dagran Thaurissan: Bronzebeard Wedding Contract (272019)
+  - Blackrock Depths, Plugger Spazzring: Grim Guzzler Key (11602)
+  - Blackrock Depths, Hurley Blackbreath: Pattern: Gilded Gloves (254096)
+  - Lower Blackrock Spire, Trash: Pattern: Robe of the Archmage (14513)
+  - Lower Blackrock Spire, Trash: Crystallized Girdle (12606)
+  - Lower Blackrock Spire, Trash: Handcrafted Mastersmith Girdle (13502)
+  - Lower Blackrock Spire, Trash: Tribal War Feathers (12960)
+  - Lower Blackrock Spire, Trash: Shadowcraft Belt (16713)
+  - Lower Blackrock Spire, Trash: Dreadmist Bracers (16703)
+  - Lower Blackrock Spire, Overlord Wyrmthalak: Master's Belt (10255)
+  - Lower Blackrock Spire, Overlord Wyrmthalak: Commander's Vambraces (10377)
+  - Lower Blackrock Spire, Highlord Omokk: Unadorned Seal of Ascension (12219)
+  - Lower Blackrock Spire, General Drakkisath: Master's Bracers (10248)
+  - Lower Blackrock Spire, General Drakkisath: Mighty Spaulders (10153)
+  - Lower Blackrock Spire, General Drakkisath: Commander's Armor (10378)
+  - Dire Maul (North), Tribute run: Schematic: Major Recombobulator (18655)
+  - Dire Maul (West), Magister Kalendris: Pattern: Big Bag of Enchantment (22309)
+  - Scholomance, Jandice Barov: High Councillor's Mantle (10142)
+  - Scholomance, Marduk Blackpool: Seven of Beasts (19235)
+  - Scholomance, Shared: Commander's Gauntlets (10380)
+- Loot gone: 3 items.
+  - Shadowfang Keep, Rethilgore: Plans: Crusader's Chain Shirt (251344)
+  - City of Dalaran, Trash: Waylaid Crate: Journeyman Fabrics (248705)
+  - Scholomance, Jandice Barov: Commander's Gauntlets (10380)
+- Chances updated from players' drops: 249 loot rows.
+- Checked against WoW Forever's own data (client build 1.60.1.71346 and the server's hotfixes): 325 bosses, 38 instances, 1787 item references, 1752 items; everything matches.
+
 ## 2026.12.14.3
 
 - Instance gone: Ahn'Qiraj Ruins.
