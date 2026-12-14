@@ -87,6 +87,10 @@ def clean(data):
     return {"build": data["build"], "instances": out, "items": items}
 
 
+def items_n(n):
+    return "%d item%s" % (n, "" if n == 1 else "s")
+
+
 def key(inst):
     return "%d:%s" % (inst["map"], ",".join(str(x) for x in inst.get("lfg") or []))
 
@@ -116,7 +120,7 @@ def changes(old, new):
     for k in after:
         if k not in before:
             i = after[k]
-            lines.append("- New instance: %s, %d bosses." % (i["name"], len(i["bosses"])))
+            lines.append("- New instance: %s, %d boss%s." % (i["name"], len(i["bosses"]), "" if len(i["bosses"]) == 1 else "es"))
     lost = []
     for k in before:
         if k not in after:
@@ -132,7 +136,7 @@ def changes(old, new):
         bb = {boss_key(x): x for x in b["bosses"]}
         for bk, x in ba.items():
             if bk not in bb:
-                lines.append("- New in %s: %s, %d items." % (a["name"], x["name"], len(x["loot"])))
+                lines.append("- New in %s: %s, %s." % (a["name"], x["name"], items_n(len(x["loot"]))))
         for bk, x in bb.items():
             if bk not in ba:
                 lines.append("- Gone from %s: %s." % (a["name"], x["name"]))
@@ -146,7 +150,7 @@ def changes(old, new):
     for title, rows, items in (("New loot", added_items, new["items"]), ("Loot gone", removed_items, old["items"])):
         if not rows:
             continue
-        lines.append("- %s: %d items." % (title, len(rows)))
+        lines.append("- %s: %s." % (title, items_n(len(rows))))
         for where, i in rows[:40]:
             lines.append("  - %s: %s" % (where, item_text(items, i)))
         if len(rows) > 40:
