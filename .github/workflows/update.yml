@@ -1,9 +1,11 @@
-# Every day, after EG Link puts out its day's data (about 11:30 UTC): builds LibForeverLoot's data
-# afresh with dLootTable's build (github.com/Danpiel/dLootTable, its tools/) from the newest WoW
-# Forever client build wago.tools has, the newest hotfix cache raidbots has verified for it, EG Link,
-# AllTheThings and OpenMap, without the private-server emulators' data (--no-emulators: no pfQuest,
-# no forever-db). When the data changed, it commits it as the next version (tools/bump.sh: the date),
-# tags it and starts the release on that tag (release.yml).
+# Three times a day (12:47, 20:47 and 4:47 UTC: the first after EG Link puts out its day's data,
+# about 11:30 UTC, the others take a new client build, hotfixes or AllTheThings' changes sooner):
+# builds LibForeverLoot's data afresh with dLootTable's build (github.com/Danpiel/dLootTable,
+# its tools/) from the newest WoW Forever client build wago.tools has, the newest hotfix cache
+# raidbots has verified for it, EG Link, AllTheThings and OpenMap, without the private-server
+# emulators' data (--no-emulators: no pfQuest, no forever-db). When the data changed, it commits
+# it as the next version (tools/bump.sh: the date), tags it and starts the release on that tag
+# (release.yml).
 #
 # A build that lost instances or many bosses (tools/make_data.py) commits nothing and fails the run,
 # so that it gets looked at: sources that failed take bosses away far more often than the game does.
@@ -16,7 +18,7 @@ name: Update data
 
 on:
   schedule:
-    - cron: "47 12 * * *"
+    - cron: "47 4,12,20 * * *"
   workflow_dispatch:
     inputs:
       dloottable_ref:

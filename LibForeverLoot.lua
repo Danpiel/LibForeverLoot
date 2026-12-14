@@ -8,7 +8,7 @@ https://github.com/Danpiel/LibForeverLoot - MIT licence; where the data comes fr
 		print(LFL:GetBossName(boss), itemID, chance)
 	end
 
-The data files (Data/*.lua) are rebuilt every day by the repository's CI from the game's own tables,
+The data files (Data/*.lua) are rebuilt three times a day by the repository's CI from the game's own tables,
 its server's hotfixes, EG Link (what players saw drop) and AllTheThings; a release is made when they
 change. README.md documents every function and the records they return. The records are the
 library's own tables: read them, don't change them.

@@ -11,7 +11,7 @@ day by CI as the game and its players' data change.
   (what players saw drop in WoW Forever) and AllTheThings (which boss drops what). No data from
   private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead or other sites: see
   [NOTICE.md](NOTICE.md).
-- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data every day at 12:47 UTC
+- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day (12:47, 20:47 and 4:47 UTC)
   and releases a new version when anything changed: new bosses and loot, chances from the day's
   drops, the server's hotfixes. Versions are dates (`2026.12.14`, `2026.12.14.2` for a second one
   that day).
