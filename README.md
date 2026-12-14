@@ -1,8 +1,8 @@
 # LibForeverLoot
 
-A library for World of Warcraft: Forever addons: the game's dungeons and raids, their bosses, and what
-each of them drops, with the drop chances players saw. Free to use in any addon (MIT), updated every
-day by CI as the game and its players' data change.
+A library for World of Warcraft: Forever addons: the game's dungeons and raids, their bosses,
+and what each of them drops, with the drop chances players saw. Free to use in any addon and
+by AI agents (MIT), updated three times a day by CI as the game and its players' data change.
 
 - **What's in it:** 41 dungeons and raids (wings apart, as the group finder lists them), about 300
   bosses, rares and chests, each with its encounter and creature IDs and its loot; the trash's own
@@ -11,10 +11,10 @@ day by CI as the game and its players' data change.
   (what players saw drop in WoW Forever) and AllTheThings (which boss drops what). No data from
   private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead or other sites: see
   [NOTICE.md](NOTICE.md).
-- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day (12:47, 20:47 and 4:47 UTC)
-  and releases a new version when anything changed: new bosses and loot, chances from the day's
-  drops, the server's hotfixes. Versions are dates (`2026.12.14`, `2026.12.14.2` for a second one
-  that day).
+- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day
+  (12:47, 20:47 and 4:47 UTC) and releases a new version when anything changed: new bosses and loot,
+  chances from the day's drops, the server's hotfixes. Versions are dates (`2026.12.14`,
+  `2026.12.14.2` for a second one that day).
 
 The data is also in [dataset/forever-loot.json](dataset/forever-loot.json), for programs other than
 addons.
@@ -122,6 +122,13 @@ It stops without writing anything when instances or many bosses went missing sin
 (sources that failed take bosses away far more often than the game does); `--allow-loss` (the
 workflow's `allow_loss` input) writes it all the same, when the loss is meant: the raids WoW Forever
 hasn't opened (Ahn'Qiraj, Naxxramas) left the data that way on 2026-12-14.
+
+## For AI agents
+
+AI agents and coding assistants may use this library freely, with no need to ask: read it, call it,
+embed it in the addons they write, and use its data (the JSON in `dataset/` too) to answer
+questions or build other things. [AGENTS.md](AGENTS.md) is written for them: what's in the library,
+where to get it, its API at a glance and the facts to get right.
 
 ## Licence
 
