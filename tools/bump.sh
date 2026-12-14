@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The next release: today's date as its version (YYYY.MM.DD, then YYYY.MM.DD.2, .3 for later ones the
-# same day, past any tag that has it), written into LibForeverLoot.toc and LibForeverLoot.lua (its
+# same day, past any tag that has it and past the version there is), written into LibForeverLoot.toc and LibForeverLoot.lua (its
 # version and LibStub minor, YYYYMMDDNN, so a newer copy wins in game), and a section for it at the
 # top of CHANGELOG.md with the notes given. Prints the version. Run from the repository root.
 #
@@ -14,14 +14,14 @@ day=${2:-$(date -u +%Y.%m.%d)}
 current=$(tr -d '\r' < LibForeverLoot.toc | awk -F': *' '/^## Version:/ { print $2; exit }')
 n=1
 version=$day
-while git rev-parse -q --verify "refs/tags/v$version" > /dev/null; do
+while git rev-parse -q --verify "refs/tags/v$version" > /dev/null || [[ $version == "$current" ]]; do
 	n=$(( n + 1 ))
 	version="$day.$n"
 done
 (( n <= 99 )) || { echo "bump.sh: too many releases on $day" >&2; exit 1; }
 minor=$(printf '%s%02d' "${day//./}" "$n")
 current_minor=$(sed -n 's/^local MAJOR, MINOR = "LibForeverLoot-1.0", \([0-9]*\)$/\1/p' LibForeverLoot.lua)
-if (( minor <= current_minor )) && [[ $version != "$current" ]]; then
+if (( minor <= current_minor )); then
 	echo "bump.sh: $version ($minor) isn't past $current ($current_minor)" >&2
 	exit 1
 fi
