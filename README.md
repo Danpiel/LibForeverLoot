@@ -1,0 +1,127 @@
+# LibForeverLoot
+
+A library for World of Warcraft: Forever addons: the game's dungeons and raids, their bosses, and what
+each of them drops, with the drop chances players saw. Free to use in any addon (MIT), updated every
+day by CI as the game and its players' data change.
+
+- **What's in it:** 41 dungeons and raids (wings apart, as the group finder lists them), about 300
+  bosses, rares and chests, each with its encounter and creature IDs and its loot; the trash's own
+  drops and the loot a dungeon's bosses share; the names in all eleven of the game's languages.
+- **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
+  (what players saw drop in WoW Forever) and AllTheThings (which boss drops what). No data from
+  private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead or other sites: see
+  [NOTICE.md](NOTICE.md).
+- **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data every day at 12:47 UTC
+  and releases a new version when anything changed: new bosses and loot, chances from the day's
+  drops, the server's hotfixes. Versions are dates (`2026.12.14`, `2026.12.14.2` for a second one
+  that day).
+
+The data is also in [dataset/forever-loot.json](dataset/forever-loot.json), for programs other than
+addons.
+
+## Using it
+
+LibForeverLoot is a [LibStub](https://www.wowace.com/projects/libstub) library. Embed it in your
+addon, LibStub first:
+
+```
+## Interface: 16001
+Libs\LibStub\LibStub.lua
+Libs\LibForeverLoot\lib.xml
+```
+
+With the BigWigs packager, through `.pkgmeta` (a release tag, or `main` for the newest data):
+
+```yaml
+externals:
+  Libs/LibForeverLoot:
+    url: https://github.com/Danpiel/LibForeverLoot.git
+    tag: latest
+```
+
+Or copy the `LibForeverLoot` folder from a [release](https://github.com/Danpiel/LibForeverLoot/releases)
+zip. The zip also works as an addon of its own (`Interface\AddOns\LibForeverLoot`). When several
+addons carry copies, the newest one loaded wins: its data is the one everybody sees.
+
+```lua
+local LFL = LibStub("LibForeverLoot-1.0")
+
+-- the boss a fight was with
+local f = CreateFrame("Frame")
+f:RegisterEvent("ENCOUNTER_END")
+f:SetScript("OnEvent", function(_, _, encounterID)
+	local boss, instance = LFL:GetBossByEncounter(encounterID)
+	if boss then
+		print(LFL:GetBossName(boss), "in", LFL:GetInstanceName(instance))
+		for itemID, chance in LFL:IterateLoot(boss) do
+			print(itemID, chance and ("%.1f%%"):format(chance) or "chance not known")
+		end
+	end
+end)
+
+-- where an item drops
+for _, source in ipairs(LFL:GetItemSources(14149)) do
+	print(LFL:GetBossName(source.boss), LFL:GetInstanceName(source.instance), source.chance)
+end
+```
+
+## Functions
+
+| Function | Returns |
+|---|---|
+| `LFL:GetInstances()` | every instance record: dungeons by level, then raids |
+| `LFL:GetInstancesForMap(mapID)` | the instance records on a map (`GetInstanceInfo()`'s 8th value): one, or one per wing |
+| `LFL:GetInstance(mapID [, lfgID])` | a map's instance, the wing the group finder lists as `lfgID` |
+| `LFL:GetBossByEncounter(encounterID)` | boss, instance: the boss of an encounter (`ENCOUNTER_START`, `ENCOUNTER_END`) |
+| `LFL:GetBossByCreature(npcID)` | boss, instance: the boss or rare a creature is |
+| `LFL:GetBossByGUID(guid)` | boss, instance: by a unit's or a loot source's GUID (creature, vehicle or chest); nil for a GUID the game keeps secret |
+| `LFL:GetInstanceOf(boss)` | the instance a boss record is in |
+| `LFL:IterateLoot(boss)` | iterator: `itemID, chance` in the data's order (the best quality first, then the likelier) |
+| `LFL:GetItemSources(itemID)` | `{ { boss, instance, chance }, ... }`, the likeliest first (a new table) |
+| `LFL:GetInstanceName(instance)` | its name in the game's language |
+| `LFL:GetBossName(boss)` | its name in the game's language |
+| `LFL.version`, `LFL.build` | the library's version, the client build its data was made from |
+
+`chance` is the percent of the boss's loot windows that had the item, as players saw it drop in WoW
+Forever (EG Link), or nil where nobody has seen it drop yet (AllTheThings lists it). How many loot
+windows it rests on is the boss's `seen`: a chance from 3 kills says less than one from 300.
+
+The records are the library's own tables: read them, don't change them. Fields that have nothing to
+say are left out.
+
+**Instance:** `map` (instance map ID), `name` (English), `kind` (`"dungeon"`, `"raid"` or `"world"`),
+`lfg` (its GroupFinderActivity IDs; none for the new raids the group finder doesn't list),
+`minLevel`, `maxLevel`, `sizes` (group sizes; empty for a new raid nobody has fought yet), `bosses`.
+
+**Boss:** `kind` (`"boss"`, `"rare"`, `"chest"`, `"shared"`: loot two or more of the instance's bosses
+drop, `"trash"`: what only its other creatures drop), `name` (English; `"Shared"` and `"Trash"` for
+those two: name them yourself), `lang` (the language of `name` where the game's English name isn't
+known yet), `encounter` (DungeonEncounter ID), `creatures`, `objects` (a chest's game objects),
+`portrait` (a CreatureDisplayInfo ID, for `SetPortraitTextureFromCreatureDisplayID`), `seen` (loot
+windows looked at), `inShared` (all its loot is in the shared record), `loot` (`{ item, chance, item,
+chance, ... }`, chance 0 where not known).
+
+Where nobody has data yet (Dire Maul North's bosses, raids that haven't opened, a new raid's last
+bosses) a boss is listed with an empty `loot`; a later version fills it in.
+
+## The data
+
+[tools/make_data.py](tools/make_data.py) makes `Data/*.lua` and `dataset/forever-loot.json` from the
+loot export of [dLootTable](https://github.com/Danpiel/dLootTable)'s build, run without the
+emulators' data:
+
+```
+python3 tools/read_hotfixes.py --raidbots              # in dLootTable: the server's newest hotfixes
+python3 tools/build_data.py --cache cache --no-emulators --no-questie --no-needroll --export loot.json
+python3 tools/make_data.py loot.json                   # here
+lua5.1 tests/run.lua enUS
+```
+
+It stops without writing anything when instances or many bosses went missing since the last data
+(sources that failed take bosses away far more often than the game does).
+
+## Licence
+
+The library and its data: MIT ([LICENSE](LICENSE)). The data is built from EG Link's, which is
+CC BY 4.0: keep [NOTICE.md](NOTICE.md) (or its credit line) with it when you ship it. The names are
+the game's own.
