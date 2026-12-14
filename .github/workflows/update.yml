@@ -7,7 +7,8 @@
 #
 # A build that lost instances or many bosses (tools/make_data.py) commits nothing and fails the run,
 # so that it gets looked at: sources that failed take bosses away far more often than the game does.
-# Run it by hand from the Actions tab (Run workflow) to check now, or with another dLootTable ref.
+# Run it by hand from the Actions tab (Run workflow) to check now, or with another dLootTable ref;
+# "allow_loss" writes the data all the same, when the loss is meant (raids dLootTable's build closes).
 #
 # A tag pushed with the workflow's own token starts no workflow, but a workflow_dispatch does: the
 # release is started that way.
@@ -21,6 +22,10 @@ on:
       dloottable_ref:
         description: "dLootTable's branch, tag or commit whose build to use"
         default: main
+      allow_loss:
+        description: "Write the data even when instances or bosses went missing (a loss that's meant)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -81,7 +86,8 @@ jobs:
         run: |
           python3 dlt/tools/build_data.py --cache dlt/cache --build "${{ steps.build.outputs.build }}" \
             --no-emulators --no-questie --no-needroll --export "$RUNNER_TEMP/loot.json"
-          python3 tools/make_data.py "$RUNNER_TEMP/loot.json" --notes "$RUNNER_TEMP/changes.md"
+          python3 tools/make_data.py "$RUNNER_TEMP/loot.json" --notes "$RUNNER_TEMP/changes.md" \
+            ${{ inputs.allow_loss && '--allow-loss' || '' }}
           # (the cache keeps only this build's tables of WoW Forever's client)
           find dlt/cache/db2 -name '*-1.*.csv' ! -name "*-${{ steps.build.outputs.build }}.csv" \
             ! -name "*-${{ steps.build.outputs.build }}-*.csv" -delete

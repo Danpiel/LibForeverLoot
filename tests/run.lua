@@ -179,9 +179,11 @@ elseif locale == "enUS" then
 	Check(LFL:GetBossName(bandalar) == bandalar.name and LFL:GetBossName(ogg) == "Oggleflint", "English boss names")
 end
 local trash
-for _, boss in ipairs(rfc.bosses) do
-	if boss.kind == "trash" then
-		trash = boss
+for _, inst in ipairs(instances) do
+	for _, boss in ipairs(inst.bosses) do
+		if boss.kind == "trash" then
+			trash = trash or boss
+		end
 	end
 end
 Check(trash and LFL:GetBossName(trash) == "Trash", "a trash record's name: Trash (named by its kind)")

@@ -101,8 +101,9 @@ known yet), `encounter` (DungeonEncounter ID), `creatures`, `objects` (a chest's
 windows looked at), `inShared` (all its loot is in the shared record), `loot` (`{ item, chance, item,
 chance, ... }`, chance 0 where not known).
 
-Where nobody has data yet (Dire Maul North's bosses, raids that haven't opened, a new raid's last
-bosses) a boss is listed with an empty `loot`; a later version fills it in.
+Where nobody has data yet (a new raid's last bosses) a boss is listed with an empty `loot`; a later
+version fills it in. The raids WoW Forever hasn't opened (Molten Core, Blackwing Lair, Zul'Gurub,
+Ahn'Qiraj, Naxxramas) aren't listed.
 
 ## The data
 
@@ -118,7 +119,9 @@ lua5.1 tests/run.lua enUS
 ```
 
 It stops without writing anything when instances or many bosses went missing since the last data
-(sources that failed take bosses away far more often than the game does).
+(sources that failed take bosses away far more often than the game does); `--allow-loss` (the
+workflow's `allow_loss` input) writes it all the same, when the loss is meant: the raids WoW Forever
+hasn't opened (Ahn'Qiraj, Naxxramas) left the data that way on 2026-12-14.
 
 ## Licence
 
