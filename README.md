@@ -15,6 +15,12 @@ by AI agents (MIT), updated three times a day by CI as the game and its players'
   (12:47, 20:47 and 4:47 UTC) and releases a new version when anything changed: new bosses and loot,
   chances from the day's drops, the server's hotfixes. Versions are dates (`2026.12.14`,
   `2026.12.14.2` for a second one that day).
+- **Checked against the game:** before a release, every dungeon, encounter, item and name in the
+  data is checked against WoW Forever's own data: the client build's tables and the server's
+  hotfixes
+  ([verify_export.py](https://github.com/Danpiel/dLootTable/blob/main/tools/verify_export.py)). A
+  difference the last release didn't have stops the release, and the release notes say the check
+  passed.
 
 The data is also in [dataset/forever-loot.json](dataset/forever-loot.json), for programs other than
 addons.
@@ -122,6 +128,15 @@ It stops without writing anything when instances or many bosses went missing sin
 (sources that failed take bosses away far more often than the game does); `--allow-loss` (the
 workflow's `allow_loss` input) writes it all the same, when the loss is meant: the raids WoW Forever
 hasn't opened (Ahn'Qiraj, Naxxramas) left the data that way on 2026-12-14.
+
+The workflow then checks the data against WoW Forever's own tables, as you can by hand:
+
+```
+python3 ../dLootTable/tools/verify_export.py loot dataset/forever-loot.json --cache ../dLootTable/cache
+```
+
+A difference the last release didn't have stops the release; the workflow's `allow_differences`
+input releases it all the same.
 
 ## For AI agents
 
