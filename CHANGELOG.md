@@ -1,5 +1,113 @@
 # Changelog
 
+## 2026.12.14.3
+
+- Instance gone: Ahn'Qiraj Ruins.
+- Instance gone: Ahn'Qiraj Temple.
+- Instance gone: Naxxramas.
+- Gone from Ragefire Chasm: Trash.
+- Gone from Hall of Thanes: Trash.
+- Gone from Excavation Site: Wetlands: Trash.
+- New in Scarlet Monastery - Graveyard: Azshir the Sleepless, 3 items.
+- Gone from Scarlet Monastery - Graveyard: Trash.
+- New in The Drowned City: Gill, 2 items.
+- New in The Drowned City: Shared, 1 item.
+- Gone from Scarlet Monastery - Armory: Trash.
+- Gone from Scarlet Monastery - Cathedral: Trash.
+- Gone from Uldaman: Trash.
+- Gone from Maraudon: Trash.
+- New in Dire Maul (East): Shared, 10 items.
+- New in Blackmaw Hold: Sabella No-Eyes, 2 items.
+- Gone from Blackmaw Hold: Trash.
+- New in Dire Maul (North): Tribute run, 20 items.
+- New in Dire Maul (North): Shared, 23 items.
+- New in Dire Maul (West): Shared, 10 items.
+- Gone from Dire Maul (West): Trash.
+- New loot: 152 items.
+  - Ruins of Lordaeron, Lordaeron Captain: Haunting Blade (6641)
+  - Ruins of Lordaeron, Lordaeron Captain: Phantom Armor (6642)
+  - Deadmines, Miner Johnson: Gold-plated Buckler (5443)
+  - Deadmines, Miner Johnson: Miner's Cape (5444)
+  - Shadowfang Keep, Deathsworn Captain: Haunting Blade (6641)
+  - Stormwind Stockades, Bruegal Ironknuckle: Prison Shank (2941)
+  - Stormwind Stockades, Bruegal Ironknuckle: Jimmied Handcuffs (3228)
+  - Razorfen Kraul, Blind Hunter: Stygian Bone Amulet (6695)
+  - Razorfen Kraul, Blind Hunter: Batwing Mantle (6697)
+  - Razorfen Kraul, Earthcaller Halmgar: Whisperwind Headdress (6688)
+  - Scarlet Monastery - Graveyard, Ironspine: Ironspine's Fist (7687)
+  - Scarlet Monastery - Graveyard, Ironspine: Ironspine's Ribcage (7688)
+  - Zul'Farrak, Zerillis: Dune Hacker (274658)
+  - Maraudon, Meshlok the Harvester: Nature's Embrace (17741)
+  - Maraudon, Meshlok the Harvester: Fungus Shroud Armor (17742)
+  - Blackrock Depths, Ring of Law: Plans: Dark Iron Pulverizer (11610)
+  - Blackrock Depths, Ring of Law: Silkweb Gloves (11634)
+  - Blackrock Depths, Ring of Law: Hookfang Shanker (11635)
+  - Blackrock Depths, Ring of Law: Shadefiend Boots (11675)
+  - Blackrock Depths, Ring of Law: Graverot Cape (11677)
+  - Blackrock Depths, Ring of Law: Carapace of Anub'shiah (11678)
+  - Blackrock Depths, Ring of Law: Rubicund Armguards (11679)
+  - Blackrock Depths, Ring of Law: Splinthide Shoulders (11685)
+  - Blackrock Depths, Ring of Law: Girdle of Beastial Fury (11686)
+  - Blackrock Depths, Ring of Law: Grizzle's Skinner (11702)
+  - Blackrock Depths, Ring of Law: Stonewall Girdle (11703)
+  - Blackrock Depths, Ring of Law: Dregmetal Spaulders (11722)
+  - Blackrock Depths, Ring of Law: Savage Gladiator Leggings (11728)
+  - Blackrock Depths, Ring of Law: Savage Gladiator Helm (11729)
+  - Blackrock Depths, Ring of Law: Savage Gladiator Grips (11730)
+  - Blackrock Depths, Ring of Law: Savage Gladiator Greaves (11731)
+  - Blackrock Depths, Ring of Law: Cyclopean Band (11824)
+  - Blackrock Depths, Ring of Law: Entrenching Boots (22270)
+  - Blackrock Depths, Ring of Law: Savage Gladiator Shoulders (277117)
+  - Blackrock Depths, Panzor the Invincible: Rock Golem Bulwark (11785)
+  - Blackrock Depths, Panzor the Invincible: Stone of the Earth (11786)
+  - Blackrock Depths, Panzor the Invincible: Shalehusk Boots (11787)
+  - Dire Maul (East), Pusillin: Obsidian Bauble (18316)
+  - Dire Maul (East), Pusillin: Nimble Buckler (18303)
+  - Dire Maul (East), Pusillin: Greenroot Mail (18304)
+  - and 112 more
+- Loot gone: 313 items.
+  - Ruins of Lordaeron, Trash: Cadet Vest (9765)
+  - Ruins of Lordaeron, Trash: Soldier's Armor (6545)
+  - Ruins of Lordaeron, Trash: Raider's Bracers (9785)
+  - Ruins of Lordaeron, Trash: Willow Belt (6539)
+  - Ruins of Lordaeron, Trash: Inscribed Leather Belt (6379)
+  - Ruins of Lordaeron, Trash: Willow Pants (6540)
+  - Ruins of Lordaeron, Trash: Veteran Leggings (2978)
+  - Wailing Caverns, Mutanus the Devourer: Defender Girdle (6576)
+  - Wailing Caverns, Trash: Antipodean Rod (2879)
+  - Wailing Caverns, Trash: Runic Stave (15945)
+  - Wailing Caverns, Trash: Schematic: Shadow Goggles (4410)
+  - Wailing Caverns, Trash: Plans: Silvered Bronze Breastplate (5578)
+  - Wailing Caverns, Trash: Prospector's Mitts (14564)
+  - Wailing Caverns, Trash: Grunt's Cape (15508)
+  - Wailing Caverns, Trash: Pattern: Barbaric Gloves (4297)
+  - Wailing Caverns, Trash: Lupine Vest (15018)
+  - Wailing Caverns, Trash: Feral Leggings (15312)
+  - Wailing Caverns, Trash: Barbaric Cloth Vest (3310)
+  - Wailing Caverns, Trash: Ritual Bands (14122)
+  - Wailing Caverns, Trash: Outrunner's Cloak (15501)
+  - Wailing Caverns, Trash: Ritual Sandals (14129)
+  - Wailing Caverns, Trash: Mystic's Gloves (14367)
+  - Wailing Caverns, Trash: Prospector's Sash (14559)
+  - Wailing Caverns, Trash: Feral Buckler (15307)
+  - Wailing Caverns, Trash: Spiked Chain Cloak (15519)
+  - Wailing Caverns, Trash: Medicine Staff (4575)
+  - Wailing Caverns, Trash: Bristlebark Bindings (14569)
+  - Deadmines, Edwin VanCleef: Burnished Boots (2991)
+  - Deadmines, Trash: Willow Robe (6538)
+  - Deadmines, Trash: Spellbinder Orb (15926)
+  - Deadmines, Trash: Light Bow (4576)
+  - Deadmines, Trash: Raider's Chestpiece (9783)
+  - Deadmines, Trash: Seer's Fine Stein (7608)
+  - Deadmines, Sneed: Shimmering Sash (6570)
+  - Deadmines, Sneed: Scouting Cloak (6585)
+  - Deadmines, Sneed: Quartz Ring (11965)
+  - Deadmines, Rhahk'Zor: Pattern: Filigreed Pristine Gown (253902)
+  - Shadowfang Keep, Rethilgore: Bard's Tunic (6552)
+  - Shadowfang Keep, Trash: Buccaneer's Bracers (14166)
+  - Shadowfang Keep, Trash: Forester's Axe (790)
+  - and 273 more
+
 ## 2026.12.14.2
 
 - New in Ragefire Chasm: Shared, 1 items.
