@@ -16,6 +16,7 @@
 ## X-License: MIT
 ## X-Category: Library
 ## X-Website: https://github.com/Danpiel/LibForeverLoot
+## X-Curse-Project-ID: 1875500
 
 LibStub\LibStub.lua
 lib.xml

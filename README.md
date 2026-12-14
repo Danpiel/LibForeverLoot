@@ -47,7 +47,8 @@ externals:
 
 Or copy the `LibForeverLoot` folder from a [release](https://github.com/Danpiel/LibForeverLoot/releases)
 zip. The zip also works as an addon of its own (`Interface\AddOns\LibForeverLoot`). When several
-addons carry copies, the newest one loaded wins: its data is the one everybody sees.
+addons carry copies, the newest one loaded wins: its data is the one everybody sees. Every release
+is on [CurseForge](https://www.curseforge.com/wow/addons/libforeverloot) too.
 
 ```lua
 local LFL = LibStub("LibForeverLoot-1.0")
