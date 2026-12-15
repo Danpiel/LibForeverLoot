@@ -18,8 +18,9 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - WoW Forever's dungeons and raids (wings apart, as the group finder lists them), their bosses, rares
   and chests with encounter and creature IDs, and what each drops with the chance players saw; the
   trash's own drops and the loot a dungeon's bosses share. Names in all eleven game languages.
-- Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link and
-  AllTheThings; a new version comes out only when the data changed. Versions are dates
+- Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link,
+  AllTheThings and, for the gaps, AtlasLoot Forever's loot lists; a new version comes out only when
+  the data changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a later one that day): `LFL.version`; `LFL.build` is the client
   build the data was made from. When several addons carry copies, the newest loaded wins.
 - Each release is checked first against WoW Forever's own data (the client build's tables and the
@@ -62,8 +63,9 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - IDs are the game's own: instance map IDs (`GetInstanceInfo()`'s 8th value), group finder activity
   IDs, encounter IDs (`ENCOUNTER_START`), creature, object and item IDs.
 - `chance` is the percent of the boss's loot windows that had the item, as players saw it drop in WoW
-  Forever (EG Link); nil where nobody has seen it drop yet (AllTheThings lists it). `seen` says how
-  many loot windows it rests on: a chance from 3 kills says less than one from 300.
+  Forever (EG Link); nil where nobody has seen it drop yet (AllTheThings or AtlasLoot Forever lists
+  it). `seen` says how many loot windows it rests on: a chance from 3 kills says less than one from
+  300.
 - Boss kinds: `"boss"`, `"rare"`, `"chest"`, `"shared"` (loot two or more bosses drop), `"trash"`
   (what only the other creatures drop). The last two have no name of their own: name them yourself.
 - The raids WoW Forever hasn't opened (Molten Core, Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas)

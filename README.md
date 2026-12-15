@@ -8,7 +8,8 @@ by AI agents (MIT), updated three times a day by CI as the game and its players'
   bosses, rares and chests, each with its encounter and creature IDs and its loot; the trash's own
   drops and the loot a dungeon's bosses share; the names in all eleven of the game's languages.
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
-  (what players saw drop in WoW Forever) and AllTheThings (which boss drops what). No data from
+  (what players saw drop in WoW Forever), AllTheThings (which boss drops what) and, where those
+  have nothing, AtlasLoot Forever's loot lists (the facts only, credited). No data from
   private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead or other sites: see
   [NOTICE.md](NOTICE.md).
 - **How fresh:** [a workflow](.github/workflows/update.yml) rebuilds the data three times a day
@@ -90,8 +91,9 @@ end
 | `LFL.version`, `LFL.build` | the library's version, the client build its data was made from |
 
 `chance` is the percent of the boss's loot windows that had the item, as players saw it drop in WoW
-Forever (EG Link), or nil where nobody has seen it drop yet (AllTheThings lists it). How many loot
-windows it rests on is the boss's `seen`: a chance from 3 kills says less than one from 300.
+Forever (EG Link), or nil where nobody has seen it drop yet (AllTheThings or AtlasLoot Forever lists
+it). How many loot windows it rests on is the boss's `seen`: a chance from 3 kills says less than one
+from 300.
 
 The records are the library's own tables: read them, don't change them. Fields that have nothing to
 say are left out.
@@ -120,7 +122,8 @@ emulators' data:
 
 ```
 python3 tools/read_hotfixes.py --raidbots              # in dLootTable: the server's newest hotfixes
-python3 tools/build_data.py --cache cache --no-emulators --no-questie --no-needroll --export loot.json
+python3 tools/build_data.py --cache cache --no-emulators --no-questie --no-needroll \
+    --atlasloot tools/atlasloot.json --export loot.json
 python3 tools/make_data.py loot.json                   # here
 lua5.1 tests/run.lua enUS
 ```
@@ -149,5 +152,6 @@ where to get it, its API at a glance and the facts to get right.
 ## Licence
 
 The library and its data: MIT ([LICENSE](LICENSE)). The data is built from EG Link's, which is
-CC BY 4.0: keep [NOTICE.md](NOTICE.md) (or its credit line) with it when you ship it. The names are
-the game's own.
+CC BY 4.0: keep [NOTICE.md](NOTICE.md) (or its credit line) with it when you ship it. From
+AtlasLoot Forever (GPL-2.0) it takes only facts, which item a creature drops, credited in NOTICE.md.
+The names are the game's own.

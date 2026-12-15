@@ -2,8 +2,10 @@
 # about 11:30 UTC, the others take a new client build, hotfixes or AllTheThings' changes sooner):
 # builds LibForeverLoot's data afresh with dLootTable's build (github.com/Danpiel/dLootTable,
 # its tools/) from the newest WoW Forever client build wago.tools has, the newest hotfix cache
-# raidbots has verified for it, EG Link, AllTheThings and OpenMap, without the private-server
-# emulators' data (--no-emulators: no pfQuest, no forever-db). When the data changed, it commits
+# raidbots has verified for it, EG Link, AllTheThings, OpenMap and AtlasLoot Forever's loot lists
+# (dLootTable's tools/atlasloot.json, the facts only, to fill the gaps the others leave: NOTICE.md),
+# without the private-server emulators' data (--no-emulators: no pfQuest, no forever-db), QuestieDB's
+# traces or NeedRoll's (no licence). When the data changed, it commits
 # it as the next version (tools/bump.sh: the date), tags it and starts the release on that tag
 # (release.yml).
 #
@@ -62,8 +64,8 @@ jobs:
 
       - name: Check that the build can leave the emulators out
         run: |
-          if ! grep -q -- '--no-emulators' dlt/tools/build_data.py || ! grep -q -- '--raidbots' dlt/tools/read_hotfixes.py || ! [ -f dlt/tools/verify_export.py ]; then
-            echo "::error::dLootTable's build (${{ inputs.dloottable_ref || 'main' }}) has no --no-emulators, --raidbots or tools/verify_export.py: push dLootTable's tools first"
+          if ! grep -q -- '--no-emulators' dlt/tools/build_data.py || ! grep -q -- '--raidbots' dlt/tools/read_hotfixes.py || ! [ -f dlt/tools/verify_export.py ] || ! [ -f dlt/tools/atlasloot.json ]; then
+            echo "::error::dLootTable's build (${{ inputs.dloottable_ref || 'main' }}) has no --no-emulators, --raidbots, tools/verify_export.py or tools/atlasloot.json: push dLootTable's tools first"
             exit 1
           fi
 
@@ -96,7 +98,7 @@ jobs:
       - name: Build the data
         run: |
           python3 dlt/tools/build_data.py --cache dlt/cache --build "${{ steps.build.outputs.build }}" \
-            --no-emulators --no-questie --no-needroll --export "$RUNNER_TEMP/loot.json"
+            --no-emulators --no-questie --no-needroll --atlasloot dlt/tools/atlasloot.json --export "$RUNNER_TEMP/loot.json"
           python3 tools/make_data.py "$RUNNER_TEMP/loot.json" --notes "$RUNNER_TEMP/changes.md" \
             ${{ inputs.allow_loss && '--allow-loss' || '' }}
           # (the cache keeps only this build's tables of WoW Forever's client)
