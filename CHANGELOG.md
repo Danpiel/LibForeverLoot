@@ -1,5 +1,126 @@
 # Changelog
 
+## 2026.12.15
+
+- Client build 1.60.1.71427 (was 1.60.1.71346).
+- New in Ruins of Lordaeron: Shared, 1 item.
+- New in Wailing Caverns: Deviate Faerie Dragon, 3 items.
+- New in Shadowfang Keep: Arugal's Voidwalker, 1 item.
+- New in Blackfathom Deeps: Baron Aquanis, 1 item.
+- New in Blackfathom Deeps: Shared, 17 items.
+- New in Stormwind Stockades: Shared, 6 items.
+- New in Excavation Site: Wetlands: Trash, 6 items.
+- New in Gnomeregan: Techbot, 1 item.
+- New in Gnomeregan: Dark Iron Ambassador, 3 items.
+- New in Razorfen Kraul: Razorfen Spearhide, 1 item.
+- New in Scarlet Monastery - Graveyard: Fallen Champion, 3 items.
+- New in Scarlet Monastery - Graveyard: Shared, 2 items.
+- New in Scarlet Monastery - Armory: Trash, 24 items.
+- New in Scarlet Monastery - Cathedral: Trash, 25 items.
+- New in Krol'dok Stronghold: Bossman Toof, 3 items.
+- New in Uldaman: Trash, 24 items.
+- New in Zul'Farrak: Sergeant Bly, 3 items.
+- New in Zul'Farrak: Dustwraith, 2 items.
+- New in Maraudon: Veng, 1 item.
+- New in Maraudon: Maraudos, 1 item.
+- New in Sunken Temple: Spawn of Hakkar, 2 items.
+- New in Sunken Temple: Ogom the Wretched, 3 items.
+- New in Blackrock Depths: Verek, 4 items.
+- New in Blackmaw Hold: Trash, 14 items.
+- New in Lower Blackrock Spire: Solakar Flamewreath, 6 items.
+- New in Lower Blackrock Spire: Gyth, 8 items.
+- New in Lower Blackrock Spire: Goraluk Anvilcrack, 10 items.
+- New in Lower Blackrock Spire: Burning Felguard, 2 items.
+- New in Lower Blackrock Spire: Spirestone Lord Magus, 3 items.
+- New in Lower Blackrock Spire: Bannok Grimaxe, 4 items.
+- New in Lower Blackrock Spire: Crystal Fang, 3 items.
+- New in Dire Maul (North): Knot Thimblejack, 13 items.
+- New in Dire Maul (North): Trash, 3 items.
+- New in Dire Maul (West): Trash, 6 items.
+- New in Scholomance: Death Knight Darkreaver, 6 items.
+- New in Stratholme (Main Gate): Stratholme Courier, 7 items.
+- New in The Shaper's Terrace: Trash, 9 items.
+- New in Upper Blackrock Spire: Jed Runewatcher, 3 items.
+- New in Upper Blackrock Spire: Trash, 14 items.
+- New in Hyjal Summit: Trash, 6 items.
+- New in Hyjal Summit: Shared, 25 items.
+- New in The Barrow Deeps: Well of Sorrow, 11 items.
+- New in The Barrow Deeps: Khalith the Dreadspinner, 11 items.
+- New in The Barrow Deeps: Torment of the Sayaad, 0 items.
+- New in The Barrow Deeps: Del'lynar Songwood, 0 items.
+- Gone from The Barrow Deeps: Well of Sorrow.
+- Gone from The Barrow Deeps: Khalith the Dreadspinner.
+- New loot: 382 items.
+  - Ragefire Chasm, Bazzalan: Pattern: Totemic Leather Gloves (252780)
+  - Ragefire Chasm, Taragaman the Hungerer: Plans: Guard's Gloves (251361)
+  - Ragefire Chasm, Taragaman the Hungerer: Plans: Protector's Gloves (251362)
+  - Ragefire Chasm, Taragaman the Hungerer: Plans: Acolyte's Gloves (251363)
+  - Ragefire Chasm, Oggleflint: Pattern: Stormrider's Leather Gloves (252781)
+  - Ragefire Chasm, Shared: Pattern: Wisdom's Leather Gloves (252782)
+  - Ragefire Chasm, Jergosh the Invoker: Plans: Veteran's Gloves (251360)
+  - Ragefire Chasm, Jergosh the Invoker: Pattern: Filigreed Flame Gown (253906)
+  - Ruins of Lordaeron, Rath'mael: Blueprint: Fermenter (273085)
+  - Ruins of Lordaeron, The Butcher: Head of the Baron (268518)
+  - Ruins of Lordaeron, Trash: Sword of the Fallen (286977)
+  - Deadmines, Cookie: Pattern: Filigreed Pearly Gown (253910)
+  - Deadmines, Edwin VanCleef: Pattern: Trapper's Leather Hood (252799)
+  - Deadmines, Edwin VanCleef: Pattern: Defender's Leather Hood (252800)
+  - Deadmines, Edwin VanCleef: Pattern: Totemic Leather Hood (252801)
+  - Deadmines, Edwin VanCleef: Pattern: Wisdom's Leather Hood (252803)
+  - Deadmines, Edwin VanCleef: Pattern: Filigreed Shining Leggings (253948)
+  - Deadmines, Mr. Smite: Pattern: Stormrider's Leather Gloves (252781)
+  - Deadmines, Trash: Silk-threaded Trousers (1929)
+  - Deadmines, Trash: Goblin Screwdriver (1936)
+  - Deadmines, Trash: Blackened Defias Leggings (10400)
+  - Deadmines, Shared: Plans: Veteran's Gloves (251360)
+  - Deadmines, Shared: Plans: Protector's Gloves (251362)
+  - Deadmines, Shared: Plans: Crusader's Gloves (251364)
+  - Deadmines, Shared: Pattern: Trapper's Leather Gloves (252778)
+  - Deadmines, Shared: Pattern: Defender's Leather Gloves (252779)
+  - Deadmines, Shared: Pattern: Totemic Leather Gloves (252780)
+  - Deadmines, Shared: Pattern: Wisdom's Leather Gloves (252782)
+  - Deadmines, Shared: Pattern: Filigreed Flame Gown (253906)
+  - Deadmines, Shared: Pattern: Filigreed Pristine Leggings (253938)
+  - Deadmines, Gilnid: Pattern: Brawler's Leather Gloves (252777)
+  - Deadmines, Gilnid: Pattern: Filigreed Silky Gown (253904)
+  - Deadmines, Gilnid: Blueprint: Anvil (273086)
+  - Deadmines, Sneed: Pattern: Filigreed Pristine Gown (253902)
+  - Deadmines, Sneed: Bandsaw Wristbands (273293)
+  - Shadowfang Keep, Fenrus the Devourer: Plans: Veteran's Silvered Chain Helm (251380)
+  - Shadowfang Keep, Trash: Night Reaver (1318)
+  - Shadowfang Keep, Trash: Shadowfang (1482)
+  - Shadowfang Keep, Trash: Face Smasher (1483)
+  - Shadowfang Keep, Trash: Witching Stave (1484)
+  - and 342 more
+- Loot gone: 26 items.
+  - Shadowfang Keep, Trash: Rift Bracers (5943)
+  - Blackfathom Deeps, Ghamoo-ra: Pattern: Filigreed Pristine Leggings (253938)
+  - Stormwind Stockades, Targorr the Dread: Pattern: Filigreed Silky Leggings (253940)
+  - Razorfen Kraul, Trash: Armor Piercer (6679)
+  - Krol'dok Stronghold, Trash: Band of Bossman (286428)
+  - Krol'dok Stronghold, Trash: Toofbreaker (286430)
+  - Zul'Farrak, Trash: Arch of the Covenant (274646)
+  - Zul'Farrak, Trash: The Desert Rose (274648)
+  - Zul'Farrak, Trash: Peacekeeper Wand (274655)
+  - Sunken Temple, Trash: Slitherscale Boots (10801)
+  - Sunken Temple, Trash: Blade of the Wretched (10803)
+  - Sunken Temple, Trash: Fist of the Damned (10804)
+  - Sunken Temple, Trash: Eater of the Dead (10805)
+  - Blackrock Depths, Trash: Verek's Collar (11755)
+  - Lower Blackrock Spire, Trash: Handcrafted Mastersmith Leggings (13498)
+  - Lower Blackrock Spire, Trash: Gyth's Skull (12952)
+  - Lower Blackrock Spire, Trash: Pauldrons of Elements (16669)
+  - Lower Blackrock Spire, Trash: Polychromatic Visionwrap (12609)
+  - Lower Blackrock Spire, Trash: Nightbrace Tunic (12603)
+  - Lower Blackrock Spire, Trash: Devout Mantle (16695)
+  - Lower Blackrock Spire, Trash: Mastersmith's Hammer (18048)
+  - Lower Blackrock Spire, Trash: Crystallized Girdle (12606)
+  - Lower Blackrock Spire, Trash: Handcrafted Mastersmith Girdle (13502)
+  - Lower Blackrock Spire, Trash: Dragoneye Coif (12953)
+  - Lower Blackrock Spire, Trash: Tribal War Feathers (12960)
+  - Lower Blackrock Spire, Trash: Recipe: Flask of Chromatic Resistance (13522)
+- Checked against WoW Forever's own data (client build 1.60.1.71427 and the server's hotfixes): 368 bosses, 38 instances, 2422 item references, 2229 items; everything matches.
+
 ## 2026.12.14.4
 
 - New in Scarlet Monastery - Graveyard: Trash, 1 item.
