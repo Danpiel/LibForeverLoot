@@ -1,5 +1,37 @@
 # Changelog
 
+## 2026.12.15.2
+
+- New loot: 21 items.
+  - Ragefire Chasm, Bazzalan: Pattern: Brawler's Leather Armor (252771)
+  - Ragefire Chasm, Taragaman the Hungerer: Runic Stave (15945)
+  - Ragefire Chasm, Oggleflint: Pattern: Wisdom's Leather Armor (252776)
+  - Wailing Caverns, Lord Serpentis: Oak Mallet (3193)
+  - Wailing Caverns, Shared: Plans: Veteran's Chain Leggings (251345)
+  - Wailing Caverns, Lord Pythas: Ritual Shroud (14127)
+  - Shadowfang Keep, Shared: Plans: Veteran's Chain Leggings (251345)
+  - Scholomance, Jandice Barov: Engraved Breastplate (10230)
+  - Stratholme (Main Gate), Malor the Zealous: Arcane Leggings (8289)
+  - Hyjal Summit, The Restoration of Ala'ro: Snowdrift Bindings (278321)
+  - Hyjal Summit, The Restoration of Ala'ro: Wildfang Chainmail (278544)
+  - Hyjal Summit, Council of Thorns: Starsong Circlet (278457)
+  - Hyjal Summit, The Wild King: Amalgamation Splitter (280207)
+  - Onyxia's Lair, Onyxia: Elder Wizard's Mantle (13013)
+  - Onyxia's Lair, Onyxia: Plans: Mithril Plate Shoulders (7991)
+  - Onyxia's Lair, Onyxia: Dalewind Trousers (13008)
+  - Onyxia's Lair, Onyxia: Serpentine Sash (13118)
+  - Onyxia's Lair, Onyxia: Codex: Prayer of Shadow Protection (22393)
+  - Onyxia's Lair, Onyxia: Master's Belt (10255)
+  - Onyxia's Lair, Onyxia: Adventurer's Tunic (10264)
+  - Onyxia's Lair, Onyxia: Green Sack of Gems (17963)
+- Loot gone: 4 items.
+  - Shadowfang Keep, Razorclaw the Butcher: Plans: Veteran's Chain Leggings (251345)
+  - Hyjal Summit, Shared: Snowdrift Bindings (278321)
+  - Hyjal Summit, Shared: Starsong Circlet (278457)
+  - Hyjal Summit, Shared: Wildfang Chainmail (278544)
+- Chances updated from players' drops: 201 loot rows.
+- Checked against WoW Forever's own data (client build 1.60.1.71427 and the server's hotfixes): 368 bosses, 38 instances, 2439 item references, 2244 items; everything matches.
+
 ## 2026.12.15
 
 - Client build 1.60.1.71427 (was 1.60.1.71346).
