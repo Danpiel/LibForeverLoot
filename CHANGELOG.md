@@ -1,5 +1,78 @@
 # Changelog
 
+## 2026.12.16
+
+- Gone from Lower Blackrock Spire: Warchief Rend Blackhand.
+- Gone from Lower Blackrock Spire: The Beast.
+- Gone from Lower Blackrock Spire: General Drakkisath.
+- Gone from Lower Blackrock Spire: Solakar Flamewreath.
+- Gone from Lower Blackrock Spire: Gyth.
+- Gone from Dire Maul (North): Tsu'zee.
+- New in Dire Maul (West): Tsu'zee, 3 items.
+- New in Stratholme (Main Gate): Skul, 3 items.
+- Gone from Stratholme (Service Gate): Skul.
+- New in Upper Blackrock Spire: Warchief Rend Blackhand, 15 items.
+- New in Upper Blackrock Spire: The Beast, 14 items.
+- New in Upper Blackrock Spire: General Drakkisath, 23 items.
+- New in Upper Blackrock Spire: Solakar Flamewreath, 6 items.
+- New in Upper Blackrock Spire: Gyth, 7 items.
+- New loot: 11 items.
+  - Ragefire Chasm, Oggleflint: Plans: Acolyte's Chain Shirt (251343)
+  - Upper Blackrock Spire, Trash: Brilliant Chromatic Scale (12607)
+  - Hyjal Summit, Time-Lost Battalion: Phantom Commander Cloak (278259)
+  - Hyjal Summit, Time-Lost Battalion: Basaltus' Seal (278269)
+  - Hyjal Summit, Trash: Gift of Cenarius (279519)
+  - Hyjal Summit, Nythus the Dreambound: Twisted Bough of the World Tree (266151)
+  - Hyjal Summit, Council of Thorns: Gloves of Flourishing Grace (278407)
+  - Hyjal Summit, Council of Thorns: Ashleaf Treads (278409)
+  - Hyjal Summit, Council of Thorns: Sacred Glade Talwar (278447)
+  - The Barrow Deeps, Del'lynar Songwood: Circlet of Preserved Moments (278940)
+  - The Barrow Deeps, Trash: Ancient Verdict (278991)
+- Loot gone: 55 items.
+  - Ragefire Chasm, Taragaman the Hungerer: Runic Stave (15945)
+  - Wailing Caverns, Skum: Prospector's Woolies (14565)
+  - Wailing Caverns, Mutanus the Devourer: Scouting Belt (6581)
+  - Wailing Caverns, Lord Pythas: Ritual Shroud (14127)
+  - Wailing Caverns, Lord Serpentis: Oak Mallet (3193)
+  - Shadowfang Keep, Fenrus the Devourer: Blood Ring (4998)
+  - Shadowfang Keep, Baron Silverlaine: Pattern: Heavy Earthen Gloves (7364)
+  - Gnomeregan, Mekgineer Thermaplugg: Archer's Shoulderpads (9863)
+  - Razorfen Kraul, Aggem Thorncurse: Pathfinder Gloves (15343)
+  - Scarlet Monastery - Graveyard, Bloodmage Thalnos: Scorching Wand (5213)
+  - Scarlet Monastery - Graveyard, Bloodmage Thalnos: Infiltrator Pants (7414)
+  - Razorfen Downs, Plaguemaw the Rotting: Ravager's Armguards (14770)
+  - Uldaman, The Lost Dwarves: Pattern: Swift Boots (7453)
+  - Blackrock Depths, Ring of Law: Arcane Cloak (8286)
+  - Blackrock Depths, Verek: Hero's Cape (8304)
+  - Blackrock Depths, Houndmaster Grebmar: Lord's Pauldrons (10085)
+  - Blackrock Depths, Golem Lord Argelmach: Ornate Shield (10362)
+  - Dire Maul (East), Zevrim Thornhoof: Tome of Arcane Brilliance (18600)
+  - Lower Blackrock Spire, Trash: Brilliant Chromatic Scale (12607)
+  - Lower Blackrock Spire, Mother Smolderweb: Painbringer (15265)
+  - Lower Blackrock Spire, Mother Smolderweb: Elegant Belt (10216)
+  - Lower Blackrock Spire, Overlord Wyrmthalak: High Councillor's Cloak (10138)
+  - Lower Blackrock Spire, Overlord Wyrmthalak: Nightshade Boots (10222)
+  - Lower Blackrock Spire, Overlord Wyrmthalak: Master's Belt (10255)
+  - Lower Blackrock Spire, Overlord Wyrmthalak: Commander's Vambraces (10377)
+  - Lower Blackrock Spire, Spirestone Battle Lord: Arcane Pads (8288)
+  - Scholomance, Marduk Blackpool: Seven of Beasts (19235)
+  - Scholomance, Shared: Commander's Gauntlets (10380)
+  - Scholomance, Jandice Barov: Nightshade Tunic (10220)
+  - Scholomance, Jandice Barov: Masterwork Cape (10267)
+  - Scholomance, Jandice Barov: High Councillor's Mantle (10142)
+  - Scholomance, Jandice Barov: Elegant Mantle (10210)
+  - Scholomance, Jandice Barov: Nightshade Spaulders (10228)
+  - Scholomance, Jandice Barov: Engraved Breastplate (10230)
+  - Scholomance, Jandice Barov: Adventurer's Cape (10258)
+  - Stratholme (Main Gate), Timmy the Cruel: Arcane Star (15931)
+  - Stratholme (Main Gate), Malor the Zealous: Arcane Leggings (8289)
+  - Stratholme (Main Gate), Stratholme Courier: Arcane Sash (8291)
+  - Stratholme (Service Gate), Black Guard Swordsmith: Shin Blade (15257)
+  - Stratholme (Service Gate), Ramstein the Gorger: Master's Cloak (10249)
+  - and 15 more
+- Chances updated from players' drops: 79 loot rows.
+- Checked against WoW Forever's own data (client build 1.60.1.71427 and the server's hotfixes): 368 bosses, 38 instances, 2390 item references, 2196 items; everything matches.
+
 ## 2026.12.15.2
 
 - New loot: 21 items.
