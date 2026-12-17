@@ -1,5 +1,33 @@
 # Changelog
 
+## 2026.12.17
+
+- New in Lower Blackrock Spire: Jed Runewatcher, 3 items.
+- Gone from Upper Blackrock Spire: Gyth.
+- Gone from Upper Blackrock Spire: Jed Runewatcher.
+- New in The Barrow Deeps: Darlissa, 2 items.
+- New loot: 13 items.
+  - Lower Blackrock Spire, War Master Voone: Red Winter Hat (21524)
+  - Lower Blackrock Spire, Goraluk Anvilcrack: Green Winter Hat (21525)
+  - Lower Blackrock Spire, Quartermaster Zigris: Shadowcraft Belt (16713)
+  - Lower Blackrock Spire, Quartermaster Zigris: Wildheart Belt (16716)
+  - Scholomance, Darkmaster Gandling: Green Winter Hat (21525)
+  - Stratholme (Main Gate), Cannon Master Willey: Red Winter Hat (21524)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Chromatic Carapace (12871)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Pauldrons of Elements (16669)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Gyth's Skull (12952)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Dragoneye Coif (12953)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Tribal War Feathers (12960)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Dragonskin Cowl (22225)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Recipe: Flask of Chromatic Resistance (13522)
+- Loot gone: 4 items.
+  - Lower Blackrock Spire, Trash: Shadowcraft Belt (16713)
+  - Lower Blackrock Spire, Trash: Wildheart Belt (16716)
+  - Upper Blackrock Spire, Trash: Shadowcraft Belt (16713)
+  - Upper Blackrock Spire, Trash: Wildheart Belt (16716)
+- Chances updated from players' drops: 304 loot rows.
+- Checked against WoW Forever's own data (client build 1.60.1.71427 and the server's hotfixes): 368 bosses, 38 instances, 2394 item references, 2200 items; everything matches.
+
 ## 2026.12.16
 
 - Gone from Lower Blackrock Spire: Warchief Rend Blackhand.
