@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.17.2
+
+- New loot: 1 item.
+  - Hyjal Summit, Council of Thorns: Footpads of the Sisterhood (278522)
+- Loot gone: 1 item.
+  - Hyjal Summit, Shared: Footpads of the Sisterhood (278522)
+- Checked against WoW Forever's own data (client build 1.60.1.71427 and the server's hotfixes): 368 bosses, 38 instances, 2394 item references, 2200 items; everything matches.
+
 ## 2026.12.17
 
 - New in Lower Blackrock Spire: Jed Runewatcher, 3 items.
