@@ -26,6 +26,18 @@ by AI agents (MIT), updated three times a day by CI as the game and its players'
 The data is also in [dataset/forever-loot.json](dataset/forever-loot.json), for programs other than
 addons.
 
+**Public API and MCP server.** The same data, always its newest release, is open to everybody at
+**[foreverdata.danpiel.net](https://foreverdata.danpiel.net)**: people, programs and AI agents, with no key
+or sign-up. It has a JSON API (search by name in every game language, a boss by its encounter or creature ID with its loot and drop chances, where an item drops...),
+the whole dataset as JSON, and an MCP server for AI assistants:
+
+```
+claude mcp add --transport http forever-data https://foreverdata.danpiel.net/mcp
+```
+
+A new release reaches it within minutes. Its front page has the documentation, the limits and the credit
+line to keep.
+
 ## Using it
 
 LibForeverLoot is a [LibStub](https://www.wowace.com/projects/libstub) library. Embed it in your
@@ -147,7 +159,9 @@ input releases it all the same.
 AI agents and coding assistants may use this library freely, with no need to ask: read it, call it,
 embed it in the addons they write, and use its data (the JSON in `dataset/` too) to answer
 questions or build other things. [AGENTS.md](AGENTS.md) is written for them: what's in the library,
-where to get it, its API at a glance and the facts to get right.
+where to get it, its API at a glance and the facts to get right. The same data is served at
+https://foreverdata.danpiel.net too, as a JSON API and an MCP server
+(`https://foreverdata.danpiel.net/mcp`), free and with no key.
 
 ## Licence
 

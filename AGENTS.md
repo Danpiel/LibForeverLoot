@@ -39,6 +39,11 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - A release zip: https://github.com/Danpiel/LibForeverLoot/releases/latest
   (`gh release download --repo Danpiel/LibForeverLoot --pattern '*.zip'`). It also installs as an
   addon of its own.
+- The data as a public API and MCP server, always the newest release, free and with no key:
+  https://foreverdata.danpiel.net (search in every game language, records with their IDs resolved,
+  the whole dataset); MCP at `https://foreverdata.danpiel.net/mcp` (`claude mcp add --transport http
+  forever-data https://foreverdata.danpiel.net/mcp`). https://foreverdata.danpiel.net/llms.txt
+  describes it all.
 - The data without the game, as JSON:
   https://raw.githubusercontent.com/Danpiel/LibForeverLoot/main/dataset/forever-loot.json
   `{ build, instances: [ { map, name, names, lfg, kind, min, max, sizes, bosses: [ { kind, name,
