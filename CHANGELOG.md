@@ -1,5 +1,31 @@
 # Changelog
 
+## 2026.12.18.2
+
+- New in Scarlet Monastery - Cathedral: Shared, 1 item.
+- New loot: 15 items.
+  - Razorfen Downs, Mordresh Fire Eye: Pattern: Skirmisher's Mail Boots (252898)
+  - Scarlet Monastery - Cathedral, High Inquisitor Whitemane: Pattern: Radiant Cord (254048)
+  - Uldaman, Shared: Pattern: Warden's Leather Shoes (252845)
+  - Lower Blackrock Spire, Quartermaster Zigris: Cord of Elements (16673)
+  - Dire Maul (North), Guard Fengus: Gordok Shackle Key (18250)
+  - Dire Maul (West), Prince Tortheldrin: Green Winter Hat (21525)
+  - Hyjal Summit, The Wild King: Band of Fallen Ambition (280212)
+  - The Barrow Deeps, Darlissa: Sayaadstep Sandals (278556)
+  - The Barrow Deeps, Darlissa: Edge of Obsession (278670)
+  - The Barrow Deeps, Darlissa: Lover's Guile (278965)
+  - The Barrow Deeps, Darlissa: Footpads of Secret Trysts (278966)
+  - The Barrow Deeps, Darlissa: Kilt of Eternal Devotion (278967)
+  - The Barrow Deeps, Darlissa: Mantle of Desire (278968)
+  - The Barrow Deeps, Darlissa: Idol of Primal Attraction (278969)
+  - The Barrow Deeps, Darlissa: Locket of Forbidden Love (279498)
+- Loot gone: 3 items.
+  - Uldaman, The Lost Dwarves: Pattern: Warden's Leather Shoes (252845)
+  - Lower Blackrock Spire, Trash: Cord of Elements (16673)
+  - Dire Maul (North), Shared: Gordok Shackle Key (18250)
+- Chances updated from players' drops: 196 loot rows.
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 2407 item references, 2211 items; everything matches.
+
 ## 2026.12.18
 
 - Client build 1.60.1.71542 (was 1.60.1.71427).
