@@ -19,7 +19,7 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   and chests with encounter and creature IDs, and what each drops with the chance players saw; the
   trash's own drops and the loot a dungeon's bosses share. Names in all eleven game languages.
 - Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link,
-  AllTheThings and, for the gaps, AtlasLoot Forever's loot lists; a new version comes out only when
+  Chain Reaction's players' own observations (cr.danpiel.net's game data export), AllTheThings and, for the gaps, AtlasLoot Forever's loot lists; a new version comes out only when
   the data changed. Versions are dates
   (`2026.12.14`, `2026.12.14.2` for a later one that day): `LFL.version`; `LFL.build` is the client
   build the data was made from. When several addons carry copies, the newest loaded wins.

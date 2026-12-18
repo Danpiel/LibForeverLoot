@@ -2,7 +2,8 @@
 # about 11:30 UTC, the others take a new client build, hotfixes or AllTheThings' changes sooner):
 # builds LibForeverLoot's data afresh with dLootTable's build (github.com/Danpiel/dLootTable,
 # its tools/) from the newest WoW Forever client build wago.tools has, the newest hotfix cache
-# raidbots has verified for it, EG Link, AllTheThings, OpenMap and AtlasLoot Forever's loot lists
+# raidbots has verified for it, EG Link, Chain Reaction's players' game data (cr.danpiel.net's
+# export, which dLootTable's tools/fetch_sources.sh fetches), AllTheThings, OpenMap and AtlasLoot Forever's loot lists
 # (dLootTable's tools/atlasloot.json, the facts only, to fill the gaps the others leave: NOTICE.md),
 # without the private-server emulators' data (--no-emulators: no pfQuest, no forever-db), QuestieDB's
 # traces or NeedRoll's (no licence). When the data changed, it commits

@@ -8,7 +8,8 @@ by AI agents (MIT), updated three times a day by CI as the game and its players'
   bosses, rares and chests, each with its encounter and creature IDs and its loot; the trash's own
   drops and the loot a dungeon's bosses share; the names in all eleven of the game's languages.
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
-  (what players saw drop in WoW Forever), AllTheThings (which boss drops what) and, where those
+  (what players saw drop in WoW Forever), Chain Reaction's players (what they saw drop, recorded
+  in game and gathered at cr.danpiel.net), AllTheThings (which boss drops what) and, where those
   have nothing, AtlasLoot Forever's loot lists (the facts only, credited). No data from
   private-server emulators (CMaNGOS, VMaNGOS, TrinityCore), Wowhead or other sites: see
   [NOTICE.md](NOTICE.md).
