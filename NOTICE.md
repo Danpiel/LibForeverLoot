@@ -64,9 +64,29 @@ repository's `tools/make_data.py`. Each value in it comes from at least one of t
   on a boss. AtlasLoot Forever is licensed under the GNU General Public License, version 2; it is
   credited here, and its facts come out if its author asks (dLootTable's build without
   `--atlasloot`).
+- **A few facts checked by hand** (18 December 2026), where the sources above leave a gap. Only
+  those facts are used (an item ID under a boss or a creature; no counts, rates, code, text or
+  layout), so they add no terms to this data. They are credited here and come out if their authors
+  ask (dLootTable's `tools/build_data.py`: `RAID_DROPS`, `OBSERVED_RECIPES`).
+  - Which items the bosses of Hyjal Summit, the Barrow Deeps and Onyxia's Lair drop: Method's raid
+    loot tables
+    (https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair),
+    Umbral Market's guides (https://umbralmarket.com/forever/guides/barrow-deeps/umbrinoth and
+    https://umbralmarket.com/forever/guides/barrow-deeps/ravus-and-darlissa: Ravus and Darlissa are
+    one encounter, 3485) and Forever Discoveries
+    (https://www.curseforge.com/wow/addons/forever-discoveries). Onyxia's quest drop: Zockify
+    (https://www.zockify.com/forever/raids/onyxias-lair/) and WoW Forever KB
+    (https://github.com/gBlaku/wow-forever-kb). No Classic rates.
+  - That creature 3670 drops recipe 252792 and creature 10082 drops recipe 254038, each seen on two
+    or more corpses: Forever Drop Tables contributors (https://github.com/valcheffnet/DropTables)
+    and Everloot contributors (https://everloot.app; its reports are part of Forever Drop Tables'
+    data and are counted once). Their data is licensed under CC BY-SA 4.0
+    (https://creativecommons.org/licenses/by-sa/4.0/); only these two facts are taken from it.
 
 ## Not used
 
 - Private-server emulators' databases and what is made from them: CMaNGOS, VMaNGOS, TrinityCore
   (ForeverTDB), and so pfQuest's database and forever-db, which carry their values.
-- Wowhead, its copies and other fan sites; QuestieDB's traces and NeedRoll's data (no licence).
+- Wowhead and its copies, and anything from fan sites but the few facts above: their tables, text
+  and rates.
+- QuestieDB's traces and NeedRoll's data (no licence).

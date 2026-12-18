@@ -168,5 +168,6 @@ https://foreverdata.danpiel.net too, as a JSON API and an MCP server
 
 The library and its data: MIT ([LICENSE](LICENSE)). The data is built from EG Link's, which is
 CC BY 4.0: keep [NOTICE.md](NOTICE.md) (or its credit line) with it when you ship it. From
-AtlasLoot Forever (GPL-2.0) it takes only facts, which item a creature drops, credited in NOTICE.md.
-The names are the game's own.
+AtlasLoot Forever (GPL-2.0), and for a few gaps from fan sites and Forever Drop Tables (CC BY-SA
+4.0), it takes only facts, which item a creature drops, credited in NOTICE.md; their licences don't
+come with them, so the data stays MIT. The names are the game's own.
