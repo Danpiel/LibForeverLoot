@@ -14,8 +14,9 @@ repository's `tools/make_data.py`. Each value in it comes from at least one of t
   encounters and their names in every language, the items' qualities, the new raids' bosses. The
   names and the game's data are Blizzard Entertainment's.
 - **EG Link** output for WoW Forever (https://github.com/JIVESCORP/eg-link-output-wowf): what
-  players saw drop and how often (the chances, `seen`), the creatures each encounter is, where
-  creatures were fought, and the creatures' and objects' names and ranks from the players' game
+  players saw drop and how often (the chances, `seen`), from the bosses and from every other
+  creature and object (the drops), the creatures each encounter is, where creatures were fought and
+  seen (their places), and the creatures' and objects' names and ranks from the players' game
   caches. Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Changed: combined per boss with the sources here,
   filtered, rounded.
@@ -29,7 +30,8 @@ repository's `tools/make_data.py`. Each value in it comes from at least one of t
   Only WoW Forever's (its client builds and realms). Their own observations, given under the MIT
   licence. Changed: combined with the sources here, filtered, rounded.
 - **AllTheThings**' WoW Forever database (https://github.com/ATTWoWAddon/AllTheThings,
-  `.contrib/.db/forever`): which items each boss drops, the bosses of the new raids. MIT licence:
+  `.contrib/.db/forever`): which items each boss drops, the bosses of the new raids, and where a
+  creature or object is when players' sightings don't say (its coordinates). MIT licence:
 
       Copyright (c) 2026 AllTheThings WoW Addon
 

@@ -7,10 +7,13 @@ https://github.com/Danpiel/LibForeverLoot - MIT licence; where the data comes fr
 	for itemID, chance in LFL:IterateLoot(boss) do                -- chance: percent, nil if unknown
 		print(LFL:GetBossName(boss), itemID, chance)
 	end
+	for _, drop in ipairs(LFL:GetItemDrops(itemID)) do           -- and the creatures, chests, veins
+		print(drop.name, drop.chance)
+	end
 
 The data files (Data/*.lua) are rebuilt three times a day by the repository's CI from the game's own tables,
-its server's hotfixes, EG Link (what players saw drop), AllTheThings and AtlasLoot Forever's loot lists
-(where the others have nothing); a release is made when they
+its server's hotfixes, EG Link (what players saw drop, from bosses and from every other creature and chest),
+AllTheThings and AtlasLoot Forever's loot lists (where the others have nothing); a release is made when they
 change. README.md documents every function and the records they return. The records are the
 library's own tables: read them, don't change them.
 ]]
@@ -24,16 +27,21 @@ end
 
 lib.version = "2026.12.18.2"
 
--- The data files lib.xml loads after this one fill lib.instances and lib.names, but only while this
--- copy is loading, which Loaded.lua ends: an older copy, or the same one, embedded in another addon
--- and loaded after this one leaves the data as this copy put it.
+-- The data files lib.xml loads after this one fill lib.instances, lib.names, lib.drops, lib.creatures
+-- and lib.objects, but only while this copy is loading, which Loaded.lua ends: an older copy, or the
+-- same one, embedded in another addon and loaded after this one leaves the data as this copy put it.
 lib.loading = true
 lib.instances = {}
 lib.names = {}
+-- (Data/Drops.lua's are texts, a line a record: GetItemDrops, GetCreature and GetObject read them)
+lib.drops = ""
+lib.creatures = ""
+lib.objects = ""
 lib.build = nil
 lib.index = nil
 
 local ipairs, type, tonumber, strsplit = ipairs, type, tonumber, strsplit
+local strmatch, strfind, strsub, gmatch = string.match, string.find, string.sub, string.gmatch
 local EMPTY = {}
 
 -- (built on first use, again after a newer copy loaded: the bosses by encounter, creature, object
@@ -200,6 +208,90 @@ function lib:GetItemSources(itemID)
 		return (a.chance or 0) > (b.chance or 0)
 	end)
 	return out
+end
+
+-- A record's line in one of Data/Drops.lua's texts (each starts with a line break, and so does every
+-- line): what follows its ID, or nil.
+local function Line(text, id)
+	if type(text) ~= "string" or type(id) ~= "number" then
+		return nil
+	end
+	local key = "\n" .. id .. " "
+	local at = strfind(text, key, 1, true)
+	if not at then
+		return nil
+	end
+	local from = at + #key
+	return strsub(text, from, (strfind(text, "\n", from, true) or 0) - 1)
+end
+
+-- A creature's or object's line, "name|uiMap|x|y", "name|@map[:lfg]" or "name": name, uiMap, x, y, the
+-- instance it's inside.
+local function Place(line)
+	if not line then
+		return nil
+	end
+	local name, rest = strmatch(line, "^([^|]*)|?(.*)$")
+	local map, lfg = strmatch(rest, "^@(%d+):?(%d*)$")
+	if map then
+		return name, nil, nil, nil, lib:GetInstance(tonumber(map), tonumber(lfg))
+	end
+	local uiMap, x, y = strmatch(rest, "^(%d+)|([%d.]+)|([%d.]+)$")
+	return name, tonumber(uiMap), tonumber(x), tonumber(y)
+end
+
+--- Where else an item drops, besides the bosses, rares and chests GetItemSources gives: the creatures (out
+--- in the open world, and the trash inside instances) and the objects (chests, veins, herbs) players saw
+--- drop it in WoW Forever, those with a chance first, the likeliest first:
+--- { { creature = npcID | object = objectID, name = (English), chance = (percent, or nil from fewer than 10
+--- loot windows), instance = (the instance a creature is fought inside, where the library has it) }, ... };
+--- a handful at most, and how many creatures and objects drop it in all (a world drop: hundreds).
+--- @param itemID number
+--- @return table[] drops (a new table; empty if none), number total
+function lib:GetItemDrops(itemID)
+	local line, out = Line(lib.drops, itemID), {}
+	if not line then
+		return out, 0
+	end
+	for id, chance in gmatch(line, "(%-?%d+) ([%d.]+)") do
+		id, chance = tonumber(id), tonumber(chance)
+		local drop
+		if id > 0 then
+			local name, _, _, _, instance = Place(Line(lib.creatures, id))
+			drop = { creature = id, name = name, instance = instance }
+		else
+			drop = { object = -id, name = (Place(Line(lib.objects, -id))) }
+		end
+		drop.chance = chance > 0 and chance or nil
+		out[#out + 1] = drop
+	end
+	return out, tonumber(strmatch(line, "%+(%d+)$")) or #out
+end
+
+--- Every item GetItemDrops knows drops: for itemID in LFL:IterateDropItems(), in ID order.
+function lib:IterateDropItems()
+	local nextID = gmatch(type(lib.drops) == "string" and lib.drops or "", "\n(%d+) ")
+	return function()
+		local id = nextID()
+		return id and tonumber(id)
+	end
+end
+
+--- A creature GetItemDrops names: its English name, and where it is out in the open world (uiMap, and x,
+--- y from 0 to 1 on that map), or the instance it's fought inside; nil for one the library doesn't name.
+--- @param npcID number
+--- @return string|nil name, number|nil uiMap, number|nil x, number|nil y, table|nil instance
+function lib:GetCreature(npcID)
+	return Place(Line(lib.creatures, npcID))
+end
+
+--- An object (a chest, vein, herb) GetItemDrops names: its English name, and where players saw it out in
+--- the open world (uiMap, x, y), where known.
+--- @param objectID number
+--- @return string|nil name, number|nil uiMap, number|nil x, number|nil y
+function lib:GetObject(objectID)
+	local name, uiMap, x, y = Place(Line(lib.objects, objectID))
+	return name, uiMap, x, y
 end
 
 --- An instance's name in the game's language (the group finder's, or the map's for a raid it

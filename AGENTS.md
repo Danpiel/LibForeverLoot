@@ -18,6 +18,8 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - WoW Forever's dungeons and raids (wings apart, as the group finder lists them), their bosses, rares
   and chests with encounter and creature IDs, and what each drops with the chance players saw; the
   trash's own drops and the loot a dungeon's bosses share. Names in all eleven game languages.
+- Where else items and recipes drop: the creatures out in the open world and inside instances, and
+  the chests, veins and herbs players saw drop them, with the chance and the creatures' places.
 - Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link,
   Chain Reaction's players' own observations (cr.danpiel.net's game data export), AllTheThings and, for the gaps, AtlasLoot Forever's loot lists; a new version comes out only when
   the data changed. Versions are dates
@@ -48,9 +50,11 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   https://raw.githubusercontent.com/Danpiel/LibForeverLoot/main/dataset/forever-loot.json
   `{ build, instances: [ { map, name, names, lfg, kind, min, max, sizes, bosses: [ { kind, name,
   names, lang, encounter, creatures, objects, portrait, seen, in_shared, loot: [ [item, chance] ] } ]
-  } ], items: { id: { name, quality } } }`. `names` are by locale where they differ from English;
-  `min`, `max` are the levels; a chance of 0 is not known. The other fields mean what the Lua records'
-  do ([README.md](README.md), "Functions").
+  } ], drops: { item: [ ["d", creature, chance] | ["o", object, chance], ..., ["w", how many in all]
+  ] }, creatures, objects: { id: { name, place: [uiMap, x, y], map, lfg } }, items: { id: { name,
+  quality } } }`. `names` are by locale where they differ from English; `min`, `max` are the levels; a
+  chance of 0 is not known; a creature's `map` and `lfg` are the instance and wing it's fought inside.
+  The other fields mean what the Lua records' do ([README.md](README.md), "Functions").
 
 ## The API at a glance
 
@@ -62,6 +66,9 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   gives boss, instance), `GetInstanceOf(boss)`, `GetBossName(boss)`.
 - Loot: `IterateLoot(boss)` gives itemID, chance; `GetItemSources(itemID)` gives `{ boss, instance,
   chance }` records, the likeliest first.
+- Where else it drops: `GetItemDrops(itemID)` gives `{ creature or object, name, chance, instance }`
+  records (five at most) and how many drop it in all; `IterateDropItems()` the items it knows;
+  `GetCreature(npcID)` name, uiMap, x, y, instance; `GetObject(objectID)` name, uiMap, x, y.
 
 ## Facts to get right
 
@@ -71,6 +78,9 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   Forever (EG Link); nil where nobody has seen it drop yet (AllTheThings or AtlasLoot Forever lists
   it). `seen` says how many loot windows it rests on: a chance from 3 kills says less than one from
   300.
+- A drop's `chance` is the percent of that creature's or object's loot windows that had the item; nil
+  from fewer than 10 windows. The bosses' creatures aren't in the drops (`GetItemSources` has them).
+  Read the drops through the functions: `LFL.drops`, `LFL.creatures` and `LFL.objects` are text.
 - Boss kinds: `"boss"`, `"rare"`, `"chest"`, `"shared"` (loot two or more bosses drop), `"trash"`
   (what only the other creatures drop). The last two have no name of their own: name them yourself.
 - The raids WoW Forever hasn't opened (Molten Core, Blackwing Lair, Zul'Gurub, Ahn'Qiraj, Naxxramas)

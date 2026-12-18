@@ -3,7 +3,10 @@
 # --no-emulators --export, github.com/Danpiel/dLootTable):
 #   - dataset/forever-loot.json: the export as the library ships it (for other programs too);
 #   - Data/Instances.lua: the dungeons, raids, bosses and loot (lib.instances);
-#   - Data/Names.lua: the instances' and bosses' names in each of the game's languages (lib.names).
+#   - Data/Names.lua: the instances' and bosses' names in each of the game's languages (lib.names);
+#   - Data/Drops.lua: where else each item and recipe drops, the creatures and objects (chests, veins,
+#     herbs) players saw drop it, and those creatures' and objects' names and places (lib.drops,
+#     lib.creatures, lib.objects).
 # Compared with the dataset that was there, it writes what changed as Markdown (--notes) for the
 # changelog, and stops (exit 3) when instances or many bosses went missing: sources that failed,
 # rather than the game, take those away, so that is looked at before anything is released.
@@ -62,6 +65,9 @@ def clean(data):
     """the export as the library keeps it: no emulators' data, nothing with nothing in it"""
     if data.get("emulators", True):
         raise SystemExit("the export holds private-server emulators' data: build it with --no-emulators")
+    if "drops" not in data:
+        raise SystemExit("the export has no drops (where else items drop): dLootTable's build is older than this "
+                         "library; push dLootTable's tools first")
     out = []
     for inst in data["instances"]:
         bosses = []
@@ -84,7 +90,50 @@ def clean(data):
         for b in inst["bosses"]:
             for item, _ in b["loot"]:
                 items[str(item)] = data.get("items", {}).get(str(item)) or {}
-    return {"build": data["build"], "instances": out, "items": items}
+    drops, creatures, objects = clean_drops(data, out)
+    for item in drops:
+        items[item] = data.get("items", {}).get(item) or {}
+    return {"build": data["build"], "instances": out, "items": items, "drops": drops, "creatures": creatures,
+            "objects": objects}
+
+
+def clean_drops(data, instances):
+    """the export's drops, and the creatures and objects they name: each row a creature's or an object's and
+    the chance players saw, the count of all that drop it last (when more than listed); an instance a
+    creature is in only where the library has it"""
+    have = {"d": data.get("creatures") or {}, "o": data.get("objects") or {}}
+    wings = {}
+    for inst in instances:
+        wings.setdefault(inst["map"], set()).update(inst.get("lfg") or [])
+    drops, used = {}, {"d": set(), "o": set()}
+    for item, rows in sorted((data.get("drops") or {}).items(), key=lambda t: int(t[0])):
+        listed = []
+        for i, r in enumerate(rows):
+            if r[0] in ("d", "o") and len(r) == 3 and isinstance(r[1], int) and r[1] > 0 \
+                    and isinstance(r[2], (int, float)) and 0 <= r[2] <= 100 and str(r[1]) in have[r[0]]:
+                listed.append(r)
+                used[r[0]].add(str(r[1]))
+            elif r[0] == "w" and len(r) == 2 and i == len(rows) - 1 and isinstance(r[1], int) and r[1] > len(listed):
+                listed.append(r)
+            else:
+                raise SystemExit("drops of item %s: %r isn't a named creature's or object's row and a chance, or "
+                                 "how many drop it last" % (item, r))
+        if listed and listed[0][0] != "w":
+            drops[item] = listed
+    out = {}
+    for kind, name in (("d", "creatures"), ("o", "objects")):
+        out[name] = {}
+        for k in sorted(used[kind], key=int):
+            rec = {"name": have[kind][k]["name"]}
+            if have[kind][k].get("place"):
+                rec["place"] = have[kind][k]["place"]
+            m, lfg = have[kind][k].get("map"), have[kind][k].get("lfg")
+            if m in wings and (lfg is None or lfg in wings[m]):
+                rec["map"] = m
+                if lfg is not None and len(wings[m]) > 1:
+                    rec["lfg"] = lfg
+            out[name][k] = rec
+    return drops, out["creatures"], out["objects"]
 
 
 def items_n(n):
@@ -111,7 +160,7 @@ def changes(old, new):
         n_boss = sum(1 for i in new["instances"] for b in i["bosses"] if b["kind"] in ("boss", "rare", "chest"))
         n_rows = sum(len(b["loot"]) for i in new["instances"] for b in i["bosses"])
         return ["- First data: %d instances, %d bosses, %d loot rows (client build %s)." % (
-            len(new["instances"]), n_boss, n_rows, new["build"])], [], 0
+            len(new["instances"]), n_boss, n_rows, new["build"])] + drop_changes(old, new), [], 0
     lines = []
     if old["build"] != new["build"]:
         lines.append("- Client build %s (was %s)." % (new["build"], old["build"]))
@@ -157,9 +206,83 @@ def changes(old, new):
             lines.append("  - and %d more" % (len(rows) - 40))
     if moved:
         lines.append("- Chances updated from players' drops: %d loot rows." % moved)
+    lines += drop_changes(old, new)
     if not lines and old != new:
         lines.append("- Names and details from the game's tables updated.")
     return lines, lost, n_before
+
+
+def drop_changes(old, new):
+    """Markdown lines of what changed in the drops (where else items drop)"""
+    def summary(d):
+        return "%s, from %d creatures and %d objects" % (items_n(len(d["drops"])), len(d["creatures"]), len(d["objects"]))
+
+    if not new["drops"]:
+        return ["- Where else items drop: none any more."] if old and old.get("drops") else []
+    if not old or "drops" not in old:
+        return ["- Where else items and recipes drop (creatures out in the open world and inside, chests, veins, "
+                "herbs): %s; `GetItemDrops`, `IterateDropItems`, `GetCreature` and `GetObject` read it." % summary(new)]
+    if old["drops"] == new["drops"] and old["creatures"] == new["creatures"] and old["objects"] == new["objects"]:
+        return []
+    added = [i for i in new["drops"] if i not in old["drops"]]
+    gone = [i for i in old["drops"] if i not in new["drops"]]
+    changed = sum(1 for i in new["drops"] if i in old["drops"] and new["drops"][i] != old["drops"][i])
+    parts = []
+    if added:
+        parts.append("%d new" % len(added))
+    if gone:
+        parts.append("%d gone" % len(gone))
+    if changed:
+        parts.append("%d updated from players' drops" % changed)
+    return ["- Where else items drop: %s%s." % (summary(new), " (%s)" % ", ".join(parts) if parts else "")]
+
+
+def write_drops(data, path):
+    lines = [HEADER.format(what="Where else each item and recipe drops: the creatures (out in the open world, and "
+                                "the trash inside) and objects (chests, veins, herbs) players saw drop it in WoW "
+                                "Forever, the likeliest first, besides the bosses in Instances.lua; and those "
+                                "creatures' and objects' English names and places (lib.drops, lib.creatures, "
+                                "lib.objects, read through GetItemDrops, GetCreature and GetObject).",
+                           build=data["build"]),
+             "-- Each table is one text, a line a record, which the functions find the line in when asked (a",
+             "-- table or a string a record would take three times the memory, most of it the tables' keys):",
+             "-- drops: \"item creature chance -object chance ... +how many drop it in all (when more)\", chance in",
+             "--   percent of their loot windows that had it, 0 from fewer than 10 windows (not known yet);",
+             "-- creatures, objects: \"id name|uiMap|x|y\" out in the open world (x, y 0..1 on that map),",
+             "--   \"id name|@map\" or \"id name|@map:lfg\" fought inside (the instance map, its wing), \"id name\".",
+             "-- (each text starts with a line break, so that every record's line does)"]
+
+    def text(name, rows):
+        lines.append("lib.%s = [=[" % name)
+        lines.append("")
+        lines.extend(rows)
+        lines.append("]=]")
+
+    rows = []
+    for item, drops in data["drops"].items():
+        parts = [item]
+        for r in drops:
+            if r[0] == "w":
+                parts.append("+%d" % r[1])
+            else:
+                parts += [str(r[1] if r[0] == "d" else -r[1]), lua_number(r[2])]
+        rows.append(" ".join(parts))
+    text("drops", rows)
+    for name in ("creatures", "objects"):
+        rows = []
+        for k, rec in data[name].items():
+            if any(c in rec["name"] for c in "|\n]") or rec["name"][:1] == "@":
+                raise SystemExit("%s %s: a name with |, ], a line break or a leading @ (%r): Drops.lua can't keep it"
+                                 % (name, k, rec["name"]))
+            fields = [rec["name"]]
+            if "map" in rec:
+                fields.append("@%d%s" % (rec["map"], ":%d" % rec["lfg"] if "lfg" in rec else ""))
+            elif rec.get("place"):
+                fields += [lua_number(x) for x in rec["place"]]
+            rows.append("%s %s" % (k, "|".join(fields)))
+        text(name, rows)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 def write_instances(data, path):
@@ -251,6 +374,7 @@ def main():
         f.write("\n")
     write_instances(new, os.path.join(REPO, "Data", "Instances.lua"))
     write_names(new, os.path.join(REPO, "Data", "Names.lua"))
+    write_drops(new, os.path.join(REPO, "Data", "Drops.lua"))
     if args.notes:
         with open(args.notes, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + "\n" if lines else "")

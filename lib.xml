@@ -3,5 +3,6 @@
 	<Script file="LibForeverLoot.lua"/>
 	<Script file="Data\Instances.lua"/>
 	<Script file="Data\Names.lua"/>
+	<Script file="Data\Drops.lua"/>
 	<Script file="Loaded.lua"/>
 </Ui>

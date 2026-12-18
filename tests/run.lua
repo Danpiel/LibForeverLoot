@@ -163,6 +163,87 @@ for _, s in ipairs(LFL:GetItemSources(unknown[2])) do
 	end
 end
 
+-- where else items drop: creatures and objects, besides the bosses
+local dropped, counted, chanced, inside, placed, lastItem = 0, 0, 0, 0, 0, 0
+local bossCreature = {}
+for _, inst in ipairs(instances) do
+	for _, boss in ipairs(inst.bosses) do
+		for _, npc in ipairs(boss.creatures or {}) do
+			bossCreature[npc] = true
+		end
+	end
+end
+local named, withInst, wing, open = {}, nil, nil, nil
+for item in LFL:IterateDropItems() do
+	local what = "drops of item " .. tostring(item)
+	Check(item > lastItem, what .. ": in ID order")
+	lastItem = item
+	dropped = dropped + 1
+	local drops, total = LFL:GetItemDrops(item)
+	Check(#drops >= 1 and #drops <= 5 and total >= #drops, what .. ": one to five, and how many in all")
+	if total > #drops then
+		counted = counted + 1
+	end
+	for i, drop in ipairs(drops) do
+		local id = drop.creature or drop.object
+		Check(type(id) == "number" and id > 0 and not (drop.creature and drop.object), what .. ": a creature or an object")
+		Check(type(drop.name) == "string" and drop.name ~= "", what .. ": its name, " .. tostring(id))
+		Check(drop.chance == nil or drop.chance > 0 and drop.chance <= 100, what .. ": a chance in percent, or nil")
+		Check(i == 1 or drop.chance == nil or drops[i - 1].chance ~= nil, what .. ": those with a chance first")
+		Check(not (drop.creature and bossCreature[drop.creature]), what .. ": not a boss's creature (GetItemSources has those)")
+		Check(drop.object == nil or drop.instance == nil, what .. ": an object is in no instance")
+		if drop.chance then
+			chanced = chanced + 1
+		end
+		if drop.creature and not named[drop.creature] then
+			named[drop.creature] = true
+			local name, uiMap, x, y, instance = LFL:GetCreature(drop.creature)
+			Check(name == drop.name and instance == drop.instance, what .. ": GetCreature says the same, " .. id)
+			if instance then
+				inside = inside + 1
+				Check(instance.bosses and not uiMap, "a creature inside: its instance, no place on a map")
+				withInst = withInst or drop
+				local m = LFL.creatures:match("\n" .. id .. " [^\n]*@%d+:(%d+)\n")
+				if m then
+					wing = wing or { instance = instance, lfg = tonumber(m) }
+				end
+			elseif uiMap then
+				placed = placed + 1
+				Check(x >= 0 and x <= 1 and y >= 0 and y <= 1, "a creature's place on its map: " .. id)
+				open = open or { name, uiMap, x, y }
+			end
+		elseif drop.object then
+			Check(select(1, LFL:GetObject(drop.object)) == drop.name, what .. ": GetObject says the same, " .. id)
+		end
+	end
+end
+Check(dropped >= 1500 and counted >= 50 and chanced >= 1500 and inside >= 100 and placed >= 500,
+	("drops of %d items (%d with more in all), %d with a chance; creatures inside %d, placed %d"):format(
+		dropped, counted, chanced, inside, placed))
+
+local linen, total = LFL:GetItemDrops(2589)
+Check(#linen >= 3 and total > 50 and linen[1].creature and linen[1].chance,
+	"Linen Cloth: the likeliest creatures with their chance, and the hundreds that drop it in all")
+local vein
+for _, drop in ipairs(LFL:GetItemDrops(2770)) do
+	vein = vein or drop.object and drop
+end
+Check(vein and vein.creature == nil, "Copper Ore: from veins, objects")
+Check(#LFL:GetItemDrops(14504) >= 1, "a recipe's drops (Pattern: Runecloth Shoulders)")
+Check(withInst ~= nil, "a creature fought inside: its instance record")
+local listed = false
+for _, a in ipairs(wing and wing.instance.lfg or {}) do
+	listed = listed or a == wing.lfg
+end
+Check(listed, "a creature fought in one wing: that wing's record")
+Check(open and type(open[1]) == "string" and type(open[2]) == "number", "a creature out in the open world: its map and place")
+Check(#LFL:GetItemDrops(1) == 0 and select(2, LFL:GetItemDrops(1)) == 0, "an item nothing drops: no drops, none in all")
+Check(#LFL:GetItemDrops(nil) == 0 and LFL:GetCreature(nil) == nil, "nil asks: nothing, not an error")
+Check(LFL:GetCreature(1) == nil and LFL:GetObject(1) == nil, "nothing for a creature or object the drops don't name")
+-- (an ID that begins another's, 72 of 723: not that one's line)
+Check(not LFL.drops:find("\n723 ", 1, true) or LFL.drops:find("\n72 ", 1, true) or #LFL:GetItemDrops(72) == 0,
+	"an ID that begins another's: not that one's drops")
+
 -- names in the player's language
 local hyjal = LFL:GetInstancesForMap(2981)
 hyjal = hyjal and hyjal[1]
@@ -207,9 +288,12 @@ Check(LFL:GetBossByEncounter(2732) == ogg, "the same copy again: the data stays"
 Copy(MINOR + 1, "Newer")
 local boss = LFL:GetBossByEncounter(2732)
 Check(boss and boss.name == "Newer boss" and #LFL:GetInstances() == 1, "a newer copy: its data, looked up afresh")
+Check(LFL.drops == "" and #LFL:GetItemDrops(2589) == 0 and LFL:IterateDropItems()() == nil,
+	"a newer copy: its drops, none of the older's")
 Check(LibStub("LibForeverLoot-1.0") == LFL and LFL.loading == nil, "the same library table, done loading")
 
-print(("%s: %d instances, %d bosses, %d loot rows (%d with a chance)"):format(locale, #instances, bosses, rows, seen))
+print(("%s: %d instances, %d bosses, %d loot rows (%d with a chance), drops of %d items"):format(locale, #instances,
+	bosses, rows, seen, dropped))
 if failures > 0 then
 	print(failures .. " failed")
 	os.exit(1)

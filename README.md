@@ -7,6 +7,8 @@ by AI agents (MIT), updated three times a day by CI as the game and its players'
 - **What's in it:** 41 dungeons and raids (wings apart, as the group finder lists them), about 300
   bosses, rares and chests, each with its encounter and creature IDs and its loot; the trash's own
   drops and the loot a dungeon's bosses share; the names in all eleven of the game's languages.
+  And where else items and recipes drop: for about 2500 of them, the creatures out in the open world
+  and inside, and the chests, veins and herbs players saw drop them, with the chance.
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
   (what players saw drop in WoW Forever), Chain Reaction's players (what they saw drop, recorded
   in game and gathered at cr.danpiel.net), AllTheThings (which boss drops what) and, where those
@@ -84,6 +86,13 @@ end)
 for _, source in ipairs(LFL:GetItemSources(14149)) do
 	print(LFL:GetBossName(source.boss), LFL:GetInstanceName(source.instance), source.chance)
 end
+
+-- and where else: creatures, chests, veins (Runecloth: a world drop)
+local drops, total = LFL:GetItemDrops(14047)
+for _, drop in ipairs(drops) do
+	print(drop.name, drop.instance and LFL:GetInstanceName(drop.instance) or "", drop.chance)
+end
+print(total, "creatures and objects drop it in all")
 ```
 
 ## Functions
@@ -99,6 +108,10 @@ end
 | `LFL:GetInstanceOf(boss)` | the instance a boss record is in |
 | `LFL:IterateLoot(boss)` | iterator: `itemID, chance` in the data's order (the best quality first, then the likelier) |
 | `LFL:GetItemSources(itemID)` | `{ { boss, instance, chance }, ... }`, the likeliest first (a new table) |
+| `LFL:GetItemDrops(itemID)` | drops, total: where else it drops, `{ { creature or object, name, chance, instance }, ... }` (a new table; below), and how many creatures and objects drop it in all |
+| `LFL:IterateDropItems()` | iterator: every `itemID` `GetItemDrops` knows, in ID order |
+| `LFL:GetCreature(npcID)` | name, uiMap, x, y, instance: a creature the drops name, where it is out in the open world, or the instance it's fought inside |
+| `LFL:GetObject(objectID)` | name, uiMap, x, y: an object (chest, vein, herb) the drops name, and where, when known |
 | `LFL:GetInstanceName(instance)` | its name in the game's language |
 | `LFL:GetBossName(boss)` | its name in the game's language |
 | `LFL.version`, `LFL.build` | the library's version, the client build its data was made from |
@@ -123,6 +136,22 @@ known yet), `encounter` (DungeonEncounter ID), `creatures`, `objects` (a chest's
 windows looked at), `inShared` (all its loot is in the shared record), `loot` (`{ item, chance, item,
 chance, ... }`, chance 0 where not known).
 
+**Drop** (`GetItemDrops`): where else an item drops, besides the bosses, rares and chests above: the
+creatures out in the open world and the trash inside instances, and the objects (chests, veins, herbs)
+players saw drop it in WoW Forever (EG Link). Five at most, those with a chance first, the likeliest
+first (by how sure a high chance is: one drop in one kill isn't 100%); `total` says how many drop it in
+all, hundreds for a world drop such as cloth. A record has `creature` (its ID) or `object`, `name`
+(English, as the players' game caches have it), `chance` (percent of its loot windows that had the
+item; nil from fewer than 10 windows, when it has been seen dropping but too few were looked at) and,
+for a creature fought inside an instance the library lists, `instance` (the wing's record where the
+instance has wings). The bosses' own creatures and the chests' objects aren't here: `GetItemSources`
+has their loot. Neither is pick pocketing, skinning or mining's own gathering (a vein is an object
+here: what it gives when looted). `GetCreature` gives a creature's place out in the open world
+(`uiMap`, and `x`, `y` from 0 to 1 on that map: where players saw it, else where AllTheThings puts
+it) or its `instance`; `GetObject` an object's place, when known. Data/Drops.lua keeps them as text, a
+line a record (three times less memory than a table each), read when asked: use the functions, not
+`LFL.drops`, `LFL.creatures` and `LFL.objects`.
+
 Where nobody has data yet (a new raid's last bosses) a boss is listed with an empty `loot`; a later
 version fills it in. The raids WoW Forever hasn't opened (Molten Core, Blackwing Lair, Zul'Gurub,
 Ahn'Qiraj, Naxxramas) aren't listed.
@@ -130,8 +159,8 @@ Ahn'Qiraj, Naxxramas) aren't listed.
 ## The data
 
 [tools/make_data.py](tools/make_data.py) makes `Data/*.lua` and `dataset/forever-loot.json` from the
-loot export of [dLootTable](https://github.com/Danpiel/dLootTable)'s build, run without the
-emulators' data:
+loot export of [dLootTable](https://github.com/Danpiel/dLootTable)'s build (its dungeons, bosses and
+loot, and where else each item drops), run without the emulators' data:
 
 ```
 python3 tools/read_hotfixes.py --raidbots              # in dLootTable: the server's newest hotfixes
