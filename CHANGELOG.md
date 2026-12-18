@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.18
+
+- Client build 1.60.1.71542 (was 1.60.1.71427).
+- Gone from Lower Blackrock Spire: Jed Runewatcher.
+- New in Upper Blackrock Spire: Gyth, 7 items.
+- New in Upper Blackrock Spire: Jed Runewatcher, 3 items.
+- Loot gone: 7 items.
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Chromatic Carapace (12871)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Pauldrons of Elements (16669)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Gyth's Skull (12952)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Dragoneye Coif (12953)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Tribal War Feathers (12960)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Dragonskin Cowl (22225)
+  - Upper Blackrock Spire, Warchief Rend Blackhand: Recipe: Flask of Chromatic Resistance (13522)
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 369 bosses, 38 instances, 2394 item references, 2200 items; everything matches.
+
 ## 2026.12.17.2
 
 - New loot: 1 item.
