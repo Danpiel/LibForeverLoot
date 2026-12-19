@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.19.2
+
+- New in Razorfen Downs: Shared, 1 item.
+- New loot: 6 items.
+  - Scarlet Monastery - Cathedral, Shared: Pattern: Fiery Cord (254042)
+  - Sunken Temple, Shade of Eranikus: Ysera's Tear (272026)
+  - The Shaper's Terrace, Nanaya: Freya's Sigil (272028)
+  - The Shaper's Terrace, Trash: Guardian Stone (12809)
+  - The Shaper's Terrace, Ravasaur Hunters: Partially Digested Journal Page (271972)
+  - The Barrow Deeps, Umbrinoth: Legwraps of Gathering Flame (278970)
+- Loot gone: 1 item.
+  - Scarlet Monastery - Cathedral, High Inquisitor Whitemane: Pattern: Fiery Cord (254042)
+- Chances updated from players' drops: 220 loot rows.
+- Where else items drop: 2543 items, from 1723 creatures and 452 objects (38 new, 217 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 4986 item references, 4661 items; everything matches.
+
 ## 2026.12.19
 
 - Gone from The Barrow Deeps: Darlissa.
