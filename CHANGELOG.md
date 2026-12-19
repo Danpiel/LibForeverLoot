@@ -1,5 +1,71 @@
 # Changelog
 
+## 2026.12.19
+
+- Gone from The Barrow Deeps: Darlissa.
+- New loot: 57 items.
+  - Wailing Caverns, Lord Pythas: Pattern: Brawler's Leather Pants (252792)
+  - Zul'Farrak, Zerillis: Pattern: Gilded Cord (254038)
+  - Hyjal Summit, Sylvestris and Stormwraith: Kindred Bands (278499)
+  - Hyjal Summit, Tracker Stillwind: Primeval Beast Girdle (278393)
+  - Hyjal Summit, Nythus the Dreambound: Boots of Emerald Lightning (278444)
+  - Hyjal Summit, Nythus the Dreambound: Lucid Slumber Leggings (278448)
+  - Hyjal Summit, Nythus the Dreambound: Bark of the Scale (278476)
+  - Hyjal Summit, Nythus the Dreambound: Dream Prison Shackles (278507)
+  - Hyjal Summit, Council of Thorns: Grovemender's Cinch (278392)
+  - Hyjal Summit, Council of Thorns: Chaps of Faded Reverie (278408)
+  - Hyjal Summit, Council of Thorns: Cloak of the Verdant Conclave (278446)
+  - Hyjal Summit, Council of Thorns: Bracers of Natural Order (278458)
+  - Hyjal Summit, Council of Thorns: Direclaw Greaves (278459)
+  - Hyjal Summit, Council of Thorns: Idol of the Wild Court (278460)
+  - Hyjal Summit, The Restoration of Ala'ro: Fang of the Forlorn (278223)
+  - Hyjal Summit, The Restoration of Ala'ro: Great Bear's Mark (278323)
+  - Hyjal Summit, The Wild King: Temerabor, Greatsword of Reckoning (278478)
+  - Hyjal Summit, The Wild King: Mortal King Legguards (278486)
+  - Hyjal Summit, The Wild King: Wild God's Favor (278487)
+  - Hyjal Summit, The Wild King: Thaloruun, Crown of the Wild King (278488)
+  - Hyjal Summit, The Wild King: King's Covenant (278495)
+  - Hyjal Summit, The Wild King: Cloak of Wild Majesty (280205)
+  - Hyjal Summit, The Wild King: Bracers of the Unmade King (280208)
+  - Hyjal Summit, The Wild King: Gloves of Stolen Divinity (280209)
+  - Hyjal Summit, The Wild King: Ritualforged Breastplate (280210)
+  - Hyjal Summit, The Wild King: Bracers of Borrowed Power (280211)
+  - Hyjal Summit, Priestess of the Eclipse: Starlight Throwing Knives (278540)
+  - Onyxia's Lair, Onyxia: Mature Black Dragon Sinew (18705)
+  - The Barrow Deeps, Del'lynar Songwood: Flickerstep Treads (278937)
+  - The Barrow Deeps, Del'lynar Songwood: Songwood Grasps (278941)
+  - The Barrow Deeps, Del'lynar Songwood: Inverted Stopwatch (278975)
+  - The Barrow Deeps, Umbrinoth: Umbrinoth's Heart (278913)
+  - The Barrow Deeps, Umbrinoth: Mooncrusher Handguards (278924)
+  - The Barrow Deeps, Umbrinoth: Deepburn Mantle (278946)
+  - The Barrow Deeps, Umbrinoth: Darklash Girdle (278951)
+  - The Barrow Deeps, Umbrinoth: Felbrand (278985)
+  - The Barrow Deeps, Umbrinoth: Legionmaster's Handgrips (278988)
+  - The Barrow Deeps, Torment of the Sayaad: Sayaadstep Sandals (278556)
+  - The Barrow Deeps, Torment of the Sayaad: Edge of Obsession (278670)
+  - The Barrow Deeps, Torment of the Sayaad: Waistguard of Hidden Splendor (278916)
+  - and 17 more
+- Loot gone: 17 items.
+  - Hyjal Summit, Shared: Fang of the Forlorn (278223)
+  - Hyjal Summit, Shared: Great Bear's Mark (278323)
+  - Hyjal Summit, Shared: Grovemender's Cinch (278392)
+  - Hyjal Summit, Shared: Primeval Beast Girdle (278393)
+  - Hyjal Summit, Shared: Chaps of Faded Reverie (278408)
+  - Hyjal Summit, Shared: Boots of Emerald Lightning (278444)
+  - Hyjal Summit, Shared: Lucid Slumber Leggings (278448)
+  - Hyjal Summit, Shared: Bracers of Natural Order (278458)
+  - Hyjal Summit, Shared: Idol of the Wild Court (278460)
+  - Hyjal Summit, Shared: Bark of the Scale (278476)
+  - Hyjal Summit, Shared: Temerabor, Greatsword of Reckoning (278478)
+  - Hyjal Summit, Shared: Wild God's Favor (278487)
+  - Hyjal Summit, Shared: Kindred Bands (278499)
+  - Hyjal Summit, Shared: Dream Prison Shackles (278507)
+  - Hyjal Summit, Shared: Starlight Throwing Knives (278540)
+  - Hyjal Summit, Shared: Cloak of Wild Majesty (280205)
+  - Hyjal Summit, Shared: Bracers of Borrowed Power (280211)
+- Where else items and recipes drop (creatures out in the open world and inside, chests, veins, herbs): 2505 items, from 1708 creatures and 441 objects; `GetItemDrops`, `IterateDropItems`, `GetCreature` and `GetObject` read it.
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 369 bosses, 38 instances, 4942 item references, 4625 items; everything matches.
+
 ## 2026.12.18.2
 
 - New in Scarlet Monastery - Cathedral: Shared, 1 item.
