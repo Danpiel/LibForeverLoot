@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.20
+
+- New loot: 6 items.
+  - Scholomance, Shared: Essence of Undeath (12808)
+  - Onyxia's Lair, Onyxia: Elder Wizard's Mantle (13013)
+  - Onyxia's Lair, Onyxia: Codex: Prayer of Fortitude (17413)
+  - The Barrow Deeps, Trash: Pattern: Elderwild Waistcord (279301)
+  - The Barrow Deeps, Umbrinoth: Fallen World Girdle (278926)
+  - The Barrow Deeps, Umbrinoth: Defiance Waistcord (278986)
+- Loot gone: 2 items.
+  - Dire Maul (North), Guard Fengus: Gordok Shackle Key (18250)
+  - Scholomance, Jandice Barov: Essence of Undeath (12808)
+- Chances updated from players' drops: 243 loot rows.
+- Where else items drop: 2570 items, from 1727 creatures and 455 objects (27 new, 207 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 5017 item references, 4691 items; everything matches.
+
 ## 2026.12.19.2
 
 - New in Razorfen Downs: Shared, 1 item.
