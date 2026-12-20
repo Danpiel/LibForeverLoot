@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.20.2
+
+- New loot: 1 item.
+  - Hyjal Summit, Nythus the Dreambound: Chaps of Faded Reverie (278408)
+- Loot gone: 1 item.
+  - Hyjal Summit, Council of Thorns: Chaps of Faded Reverie (278408)
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 5017 item references, 4691 items; everything matches.
+
 ## 2026.12.20
 
 - New loot: 6 items.
