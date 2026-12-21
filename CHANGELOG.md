@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026.12.21.3
+
+- New in The Barrow Deeps: Darlissa, 10 items.
+- New loot: 1 item.
+  - Stratholme (Main Gate), Balnazzar: Mantle of the Grand Crusader (285872)
+- Loot gone: 10 items.
+  - The Barrow Deeps, Torment of the Sayaad: Sayaadstep Sandals (278556)
+  - The Barrow Deeps, Torment of the Sayaad: Edge of Obsession (278670)
+  - The Barrow Deeps, Torment of the Sayaad: Waistguard of Hidden Splendor (278916)
+  - The Barrow Deeps, Torment of the Sayaad: Darlissa's Embrace (278964)
+  - The Barrow Deeps, Torment of the Sayaad: Lover's Guile (278965)
+  - The Barrow Deeps, Torment of the Sayaad: Footpads of Secret Trysts (278966)
+  - The Barrow Deeps, Torment of the Sayaad: Kilt of Eternal Devotion (278967)
+  - The Barrow Deeps, Torment of the Sayaad: Mantle of Desire (278968)
+  - The Barrow Deeps, Torment of the Sayaad: Idol of Primal Attraction (278969)
+  - The Barrow Deeps, Torment of the Sayaad: Locket of Forbidden Love (279498)
+- Where else items drop: 2576 items, from 1732 creatures and 457 objects (24 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 371 bosses, 38 instances, 6429 item references, 6102 items; everything matches.
+
 ## 2026.12.21.2
 
 - New loot: 1 item.
