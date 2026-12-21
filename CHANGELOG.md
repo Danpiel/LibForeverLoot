@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.21
+
+- New loot: 1 item.
+  - Blackrock Depths, Lord Incendius: Incendicite of Incendius (21987)
+- What PvP gives (the ranks' rewards, what honor buys, the battlegrounds' factions' rewards) and the side each item is for, 1403 items: 684 the Alliance's, 674 the Horde's, 45 both sides'; `GetPvPItem`, `GetItemSide` and `IteratePvPItems` read it.
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 6421 item references, 6095 items; everything matches.
+
 ## 2026.12.20.2
 
 - New loot: 1 item.

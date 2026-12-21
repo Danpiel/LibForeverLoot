@@ -335,7 +335,7 @@ lib.instances = {
 			{ kind = "boss", name = "Ring of Law", encounter = 230, creatures = { 9027, 9028, 9029, 9030, 9031, 9032 }, portrait = 9329, seen = 5, loot = { 11726, 0, 11633, 20, 11634, 20, 11662, 20, 11665, 20, 22271, 20, 11610, 0, 11635, 0, 11675, 0, 11677, 0, 11678, 0, 11679, 0, 11685, 0, 11686, 0, 11702, 0, 11703, 0, 11722, 0, 11728, 0, 11729, 0, 11730, 0, 11731, 0, 11824, 0, 22257, 0, 22266, 0, 22270, 0, 277117, 0 } },
 			{ kind = "boss", name = "Theldren", encounter = 3758, creatures = { 16059 }, portrait = 15981, seen = 1, loot = { 22305, 0, 22317, 0, 22318, 0, 22330, 0, 22047, 100 } },
 			{ kind = "boss", name = "Pyromancer Loregrain", encounter = 231, creatures = { 9024 }, portrait = 8762, seen = 5, loot = { 11747, 40, 11748, 40, 254100, 40, 11750, 20, 11749, 0, 11207, 0 } },
-			{ kind = "boss", name = "Lord Incendius", encounter = 232, creatures = { 9017 }, portrait = 1204, seen = 7, loot = { 11764, 42.9, 11766, 28.6, 11767, 28.6, 11765, 0, 19268, 0, 11126, 28.6 } },
+			{ kind = "boss", name = "Lord Incendius", encounter = 232, creatures = { 9017 }, portrait = 1204, seen = 7, loot = { 11764, 42.9, 11766, 28.6, 11767, 28.6, 11765, 0, 19268, 0, 11126, 28.6, 21987, 0 } },
 			{ kind = "boss", name = "Warder Stilgiss", encounter = 233, creatures = { 9041 }, portrait = 9089, seen = 4, loot = { 11782, 50, 11784, 50, 11783, 0, 22241, 0 } },
 			{ kind = "boss", name = "Fineous Darkvire", encounter = 234, creatures = { 9056 }, portrait = 8704, seen = 5, loot = { 11841, 80, 254102, 40, 11839, 0, 11842, 0, 22223, 0, 10999, 60 } },
 			{ kind = "boss", name = "Bael'Gar", encounter = 235, creatures = { 9016 }, portrait = 12162, seen = 5, loot = { 11802, 40, 11803, 40, 11807, 20, 11805, 0 } },
