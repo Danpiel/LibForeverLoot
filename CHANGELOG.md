@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.12.21.2
+
+- New loot: 1 item.
+  - Stratholme (Service Gate), Ramstein the Gorger: Blasthorn Bow (15288)
+- Chances updated from players' drops: 134 loot rows.
+- Where else items drop: 2576 items, from 1732 creatures and 456 objects (6 new, 189 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 6428 item references, 6101 items; everything matches.
+
 ## 2026.12.21
 
 - New loot: 1 item.
