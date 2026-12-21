@@ -244,6 +244,40 @@ Check(LFL:GetCreature(1) == nil and LFL:GetObject(1) == nil, "nothing for a crea
 Check(not LFL.drops:find("\n723 ", 1, true) or LFL.drops:find("\n72 ", 1, true) or #LFL:GetItemDrops(72) == 0,
 	"an ID that begins another's: not that one's drops")
 
+-- what PvP gives, and the side each item is for
+local pvp, alliance, horde, both, lastPvP = 0, 0, 0, 0, 0
+for item, side in LFL:IteratePvPItems() do
+	local what = "PvP item " .. tostring(item)
+	Check(item > lastPvP, what .. ": in ID order")
+	lastPvP = item
+	pvp = pvp + 1
+	local rec = LFL:GetPvPItem(item)
+	Check(rec and rec.side == side and LFL:GetItemSide(item) == side, what .. ": GetPvPItem and GetItemSide say the same side")
+	Check(rec and (rec.rank == nil or rec.rank >= 1 and rec.rank <= 14) and (rec.honor == nil or rec.honor > 0),
+		what .. ": a rank from 1 to 14, honor above 0")
+	if side == "Alliance" then
+		alliance = alliance + 1
+	elseif side == "Horde" then
+		horde = horde + 1
+	else
+		Check(side == nil, what .. ": a side is Alliance, Horde or nil")
+		both = both + 1
+	end
+end
+Check(pvp >= 1000 and alliance >= 400 and horde >= 400 and both >= 10,
+	("PvP items %d: %d the Alliance's, %d the Horde's, %d both sides'"):format(pvp, alliance, horde, both))
+Check(LFL:GetItemSide(18854) == "Alliance" and LFL:GetItemSide(18834) == "Horde", "Insignia of the Alliance, of the Horde")
+local cloak, cape = LFL:GetPvPItem(16341), LFL:GetPvPItem(16342)
+Check(cloak and cloak.side == "Horde" and cloak.rank == 3 and cape and cape.side == "Alliance" and cape.rank == 3,
+	"rank 3, Sergeant: the Horde's cloak, the Alliance's cape")
+local bracers = LFL:GetPvPItem(19578)
+Check(bracers and bracers.side == nil and bracers.factions and bracers.factions[1] == 890 and bracers.factions[2] == 889,
+	"Berserker Bracers: both sides', Silverwing Sentinels' and Warsong Outriders'")
+Check(LFL:GetPvPItem(2589) == nil and LFL:GetItemSide(2589) == nil, "an item PvP doesn't give (Linen Cloth): nil")
+Check(LFL:GetPvPItem(nil) == nil and LFL:GetItemSide(nil) == nil, "nil asks: nil, not an error")
+Check(not LFL.pvp:find("\n1885 ", 1, true) or LFL:GetItemSide(1885) == nil or LFL.pvp:find("\n188 ", 1, true),
+	"an ID that begins another's: not that one's side")
+
 -- names in the player's language
 local hyjal = LFL:GetInstancesForMap(2981)
 hyjal = hyjal and hyjal[1]
@@ -290,10 +324,12 @@ local boss = LFL:GetBossByEncounter(2732)
 Check(boss and boss.name == "Newer boss" and #LFL:GetInstances() == 1, "a newer copy: its data, looked up afresh")
 Check(LFL.drops == "" and #LFL:GetItemDrops(2589) == 0 and LFL:IterateDropItems()() == nil,
 	"a newer copy: its drops, none of the older's")
+Check(LFL.pvp == "" and LFL:GetItemSide(18854) == nil and LFL:IteratePvPItems()() == nil,
+	"a newer copy: its PvP items, none of the older's")
 Check(LibStub("LibForeverLoot-1.0") == LFL and LFL.loading == nil, "the same library table, done loading")
 
-print(("%s: %d instances, %d bosses, %d loot rows (%d with a chance), drops of %d items"):format(locale, #instances,
-	bosses, rows, seen, dropped))
+print(("%s: %d instances, %d bosses, %d loot rows (%d with a chance), drops of %d items, %d PvP items"):format(locale,
+	#instances, bosses, rows, seen, dropped, pvp))
 if failures > 0 then
 	print(failures .. " failed")
 	os.exit(1)

@@ -20,6 +20,8 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   trash's own drops and the loot a dungeon's bosses share. Names in all eleven game languages.
 - Where else items and recipes drop: the creatures out in the open world and inside instances, and
   the chests, veins and herbs players saw drop them, with the chance and the creatures' places.
+- What PvP gives (the ranks' rewards, what honor buys, the battlegrounds' factions' rewards) and the
+  side each item is for: the Alliance's, the Horde's or both sides'.
 - Rebuilt by CI three times a day from the game's client tables and hotfixes, EG Link,
   Chain Reaction's players' own observations (cr.danpiel.net's game data export), AllTheThings and, for the gaps, AtlasLoot Forever's loot lists; a new version comes out only when
   the data changed. Versions are dates
@@ -51,8 +53,9 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
   `{ build, instances: [ { map, name, names, lfg, kind, min, max, sizes, bosses: [ { kind, name,
   names, lang, encounter, creatures, objects, portrait, seen, in_shared, loot: [ [item, chance] ] } ]
   } ], drops: { item: [ ["d", creature, chance] | ["o", object, chance], ..., ["w", how many in all]
-  ] }, creatures, objects: { id: { name, place: [uiMap, x, y], map, lfg } }, items: { id: { name,
-  quality } } }`. `names` are by locale where they differ from English; `min`, `max` are the levels; a
+  ] }, creatures, objects: { id: { name, place: [uiMap, x, y], map, lfg } }, pvp: { item: { side,
+  rank, honor, factions } }, items: { id: { name, quality } } }`. A PvP item's `side` is 1 the
+  Alliance's, 2 the Horde's, left out for both sides'. `names` are by locale where they differ from English; `min`, `max` are the levels; a
   chance of 0 is not known; a creature's `map` and `lfg` are the instance and wing it's fought inside.
   The other fields mean what the Lua records' do ([README.md](README.md), "Functions").
 
@@ -69,6 +72,9 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - Where else it drops: `GetItemDrops(itemID)` gives `{ creature or object, name, chance, instance }`
   records (five at most) and how many drop it in all; `IterateDropItems()` the items it knows;
   `GetCreature(npcID)` name, uiMap, x, y, instance; `GetObject(objectID)` name, uiMap, x, y.
+- PvP: `GetPvPItem(itemID)` gives `{ side, rank, honor, factions }` or nil; `GetItemSide(itemID)`
+  `"Alliance"`, `"Horde"` or nil (both sides'), to compare with `UnitFactionGroup("player")`;
+  `IteratePvPItems()` gives itemID, side.
 
 ## Facts to get right
 

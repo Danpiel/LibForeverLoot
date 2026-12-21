@@ -8,7 +8,9 @@ by AI agents (MIT), updated three times a day by CI as the game and its players'
   bosses, rares and chests, each with its encounter and creature IDs and its loot; the trash's own
   drops and the loot a dungeon's bosses share; the names in all eleven of the game's languages.
   And where else items and recipes drop: for about 2500 of them, the creatures out in the open world
-  and inside, and the chests, veins and herbs players saw drop them, with the chance.
+  and inside, and the chests, veins and herbs players saw drop them, with the chance. And what PvP
+  gives (the ranks' rewards, what honor buys, the battlegrounds' factions' rewards), about 1400 items,
+  each marked the Alliance's, the Horde's or both sides'.
 - **Where it comes from:** the game itself (its client tables and its server's hotfixes), EG Link
   (what players saw drop in WoW Forever), Chain Reaction's players (what they saw drop, recorded
   in game and gathered at cr.danpiel.net), AllTheThings (which boss drops what) and, where those
@@ -112,6 +114,9 @@ print(total, "creatures and objects drop it in all")
 | `LFL:IterateDropItems()` | iterator: every `itemID` `GetItemDrops` knows, in ID order |
 | `LFL:GetCreature(npcID)` | name, uiMap, x, y, instance: a creature the drops name, where it is out in the open world, or the instance it's fought inside |
 | `LFL:GetObject(objectID)` | name, uiMap, x, y: an object (chest, vein, herb) the drops name, and where, when known |
+| `LFL:GetPvPItem(itemID)` | what PvP gives: `{ side, rank, honor, factions }` (a new table; below), nil for an item PvP doesn't give |
+| `LFL:GetItemSide(itemID)` | `"Alliance"` or `"Horde"`, as `UnitFactionGroup("player")` names them: the side a PvP item is for; nil for both sides' |
+| `LFL:IteratePvPItems()` | iterator: `itemID, side` for every item PvP gives, in ID order |
 | `LFL:GetInstanceName(instance)` | its name in the game's language |
 | `LFL:GetBossName(boss)` | its name in the game's language |
 | `LFL.version`, `LFL.build` | the library's version, the client build its data was made from |
@@ -151,6 +156,18 @@ here: what it gives when looted). `GetCreature` gives a creature's place out in 
 it) or its `instance`; `GetObject` an object's place, when known. Data/Drops.lua keeps them as text, a
 line a record (three times less memory than a table each), read when asked: use the functions, not
 `LFL.drops`, `LFL.creatures` and `LFL.objects`.
+
+**PvP item** (`GetPvPItem`): what the PvP ranks, honor and the battlegrounds' factions give, and the side
+each item is for. `side` is `"Alliance"` or `"Horde"` (nil: both sides'), `rank` the PvP rank it needs (1
+Private or Scout .. 14 Grand Marshal or High Warlord), `honor` what it costs where known, `factions` the
+battlegrounds' factions whose quartermasters sell it (the Alliance's first: Silverwing Sentinels and
+Warsong Outriders both sell the Berserker Bracers, so they're both sides'). The game's own tables give
+these items no side (the server keeps it), so it comes from the first of these that says: the
+battlegrounds' factions that sell it, AllTheThings (the Premier PvP gear), the side of the vendors
+players saw sell it (EG Link, Chain Reaction's players), and the rank title or side its name has
+(Knight-Captain's, Legionnaire's, Insignia of the Horde). To leave out the other side's rewards:
+`local side = LFL:GetItemSide(itemID); if side and side ~= UnitFactionGroup("player") then ... end`.
+Data/PvP.lua keeps them as text too, a line an item.
 
 Where nobody has data yet (a new raid's last bosses) a boss is listed with an empty `loot`; a later
 version fills it in. The raids WoW Forever hasn't opened (Molten Core, Blackwing Lair, Zul'Gurub,

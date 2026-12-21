@@ -10,6 +10,10 @@ https://github.com/Danpiel/LibForeverLoot - MIT licence; where the data comes fr
 	for _, drop in ipairs(LFL:GetItemDrops(itemID)) do           -- and the creatures, chests, veins
 		print(drop.name, drop.chance)
 	end
+	local side = LFL:GetItemSide(itemID)                          -- a PvP reward's side: "Alliance", "Horde"
+	if side and side ~= UnitFactionGroup("player") then          -- or nil (both sides')
+		print("the other side's")
+	end
 
 The data files (Data/*.lua) are rebuilt three times a day by the repository's CI from the game's own tables,
 its server's hotfixes, EG Link (what players saw drop, from bosses and from every other creature and chest),
@@ -27,8 +31,8 @@ end
 
 lib.version = "2026.12.20.2"
 
--- The data files lib.xml loads after this one fill lib.instances, lib.names, lib.drops, lib.creatures
--- and lib.objects, but only while this copy is loading, which Loaded.lua ends: an older copy, or the
+-- The data files lib.xml loads after this one fill lib.instances, lib.names, lib.drops, lib.creatures,
+-- lib.objects and lib.pvp, but only while this copy is loading, which Loaded.lua ends: an older copy, or the
 -- same one, embedded in another addon and loaded after this one leaves the data as this copy put it.
 lib.loading = true
 lib.instances = {}
@@ -37,6 +41,8 @@ lib.names = {}
 lib.drops = ""
 lib.creatures = ""
 lib.objects = ""
+-- (Data/PvP.lua's text, a line an item: GetPvPItem, GetItemSide and IteratePvPItems read it)
+lib.pvp = ""
 lib.build = nil
 lib.index = nil
 
@@ -292,6 +298,61 @@ end
 function lib:GetObject(objectID)
 	local name, uiMap, x, y = Place(Line(lib.objects, objectID))
 	return name, uiMap, x, y
+end
+
+-- The sides as UnitFactionGroup names them (Data/PvP.lua: 1, 2; 0 both sides')
+local SIDES = { "Alliance", "Horde" }
+
+-- An item's line in Data/PvP.lua: side, rank, honor and its factions' text, or nil.
+local function PvPLine(itemID)
+	local line = Line(lib.pvp, itemID)
+	if not line then
+		return nil
+	end
+	local side, rank, honor, factions = strmatch(line, "^(%d) (%d+) (%d+) ([%d,]+)$")
+	return tonumber(side), tonumber(rank), tonumber(honor), factions
+end
+
+--- What PvP gives an item: the PvP ranks' rewards, what honor buys, the battlegrounds' factions' rewards.
+--- { side = "Alliance" | "Horde" (as UnitFactionGroup names them; nil: both sides'), rank = (the PvP rank it
+--- needs: 1 Private or Scout .. 14 Grand Marshal or High Warlord), honor = (what it costs, where known),
+--- factions = { (the battlegrounds' factions whose quartermasters sell it, the Alliance's first) } }, fields
+--- with nothing to say left out; nil for an item PvP doesn't give.
+--- @param itemID number
+--- @return table|nil pvp (a new table)
+function lib:GetPvPItem(itemID)
+	local side, rank, honor, factions = PvPLine(itemID)
+	if not side then
+		return nil
+	end
+	local out = { side = SIDES[side], rank = rank > 0 and rank or nil, honor = honor > 0 and honor or nil }
+	if factions ~= "0" then
+		out.factions = {}
+		for id in gmatch(factions, "%d+") do
+			out.factions[#out.factions + 1] = tonumber(id)
+		end
+	end
+	return out
+end
+
+--- The side an item is for, as UnitFactionGroup("player") names it: "Alliance" or "Horde"; nil for one both
+--- sides can get, and for an item PvP doesn't give (only those have a side here).
+--- @param itemID number
+--- @return string|nil side
+function lib:GetItemSide(itemID)
+	local side = PvPLine(itemID)
+	return side and SIDES[side]
+end
+
+--- Every item PvP gives: for itemID, side in LFL:IteratePvPItems(), in ID order; side as GetItemSide gives it.
+function lib:IteratePvPItems()
+	local nextLine = gmatch(type(lib.pvp) == "string" and lib.pvp or "", "\n(%d+) (%d)")
+	return function()
+		local id, side = nextLine()
+		if id then
+			return tonumber(id), SIDES[tonumber(side)]
+		end
+	end
 end
 
 --- An instance's name in the game's language (the group finder's, or the map's for a raid it

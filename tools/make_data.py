@@ -6,7 +6,9 @@
 #   - Data/Names.lua: the instances' and bosses' names in each of the game's languages (lib.names);
 #   - Data/Drops.lua: where else each item and recipe drops, the creatures and objects (chests, veins,
 #     herbs) players saw drop it, and those creatures' and objects' names and places (lib.drops,
-#     lib.creatures, lib.objects).
+#     lib.creatures, lib.objects);
+#   - Data/PvP.lua: what PvP gives (the ranks' rewards, what honor buys, the battlegrounds' factions'
+#     rewards) and the side each item is for (lib.pvp).
 # Compared with the dataset that was there, it writes what changed as Markdown (--notes) for the
 # changelog, and stops (exit 3) when instances or many bosses went missing: sources that failed,
 # rather than the game, take those away, so that is looked at before anything is released.
@@ -93,8 +95,33 @@ def clean(data):
     drops, creatures, objects = clean_drops(data, out)
     for item in drops:
         items[item] = data.get("items", {}).get(item) or {}
+    pvp = clean_pvp(data)
+    for item in pvp:
+        items[item] = data.get("items", {}).get(item) or {}
     return {"build": data["build"], "instances": out, "items": items, "drops": drops, "creatures": creatures,
-            "objects": objects}
+            "objects": objects, "pvp": pvp}
+
+
+def clean_pvp(data):
+    """the export's PvP items: { item: { side (1 Alliance, 2 Horde; none: both sides'), rank (1 .. 14), honor,
+    factions (the battlegrounds' factions that sell it) } }, each field there only when it says something"""
+    if "pvp" not in data:
+        raise SystemExit("the export has no pvp (what PvP gives and the side each item is for): dLootTable's build "
+                         "is older than this library; push dLootTable's tools first")
+    out = {}
+    for item, rec in sorted(data["pvp"].items(), key=lambda t: int(t[0])):
+        def ok(k, good):
+            v = rec.get(k)
+            return v is None or good(v)
+
+        if not (item.isdigit() and isinstance(rec, dict) and set(rec) <= {"side", "rank", "honor", "factions"}
+                and ok("side", lambda v: v in (1, 2)) and ok("rank", lambda v: isinstance(v, int) and 1 <= v <= 14)
+                and ok("honor", lambda v: isinstance(v, int) and v > 0)
+                and ok("factions", lambda v: isinstance(v, list) and 1 <= len(v) <= 8
+                       and all(isinstance(f, int) and f > 0 for f in v))):
+            raise SystemExit("pvp item %s: %r isn't a side, a rank, honor and factions" % (item, rec))
+        out[item] = {k: rec[k] for k in ("side", "rank", "honor", "factions") if rec.get(k)}
+    return out
 
 
 def clean_drops(data, instances):
@@ -160,7 +187,7 @@ def changes(old, new):
         n_boss = sum(1 for i in new["instances"] for b in i["bosses"] if b["kind"] in ("boss", "rare", "chest"))
         n_rows = sum(len(b["loot"]) for i in new["instances"] for b in i["bosses"])
         return ["- First data: %d instances, %d bosses, %d loot rows (client build %s)." % (
-            len(new["instances"]), n_boss, n_rows, new["build"])] + drop_changes(old, new), [], 0
+            len(new["instances"]), n_boss, n_rows, new["build"])] + drop_changes(old, new) + pvp_changes(old, new), [], 0
     lines = []
     if old["build"] != new["build"]:
         lines.append("- Client build %s (was %s)." % (new["build"], old["build"]))
@@ -207,6 +234,7 @@ def changes(old, new):
     if moved:
         lines.append("- Chances updated from players' drops: %d loot rows." % moved)
     lines += drop_changes(old, new)
+    lines += pvp_changes(old, new)
     if not lines and old != new:
         lines.append("- Names and details from the game's tables updated.")
     return lines, lost, n_before
@@ -235,6 +263,55 @@ def drop_changes(old, new):
     if changed:
         parts.append("%d updated from players' drops" % changed)
     return ["- Where else items drop: %s%s." % (summary(new), " (%s)" % ", ".join(parts) if parts else "")]
+
+
+def pvp_summary(pvp):
+    sides = [r.get("side") for r in pvp.values()]
+    return "%s: %d the Alliance's, %d the Horde's, %d both sides'" % (
+        items_n(len(pvp)), sides.count(1), sides.count(2), sides.count(None))
+
+
+def pvp_changes(old, new):
+    """Markdown lines of what changed in what PvP gives"""
+    if not new["pvp"]:
+        return ["- What PvP gives: none any more."] if old and old.get("pvp") else []
+    if not old or "pvp" not in old:
+        return ["- What PvP gives (the ranks' rewards, what honor buys, the battlegrounds' factions' rewards) and "
+                "the side each item is for, %s; `GetPvPItem`, `GetItemSide` and `IteratePvPItems` read it."
+                % pvp_summary(new["pvp"])]
+    if old["pvp"] == new["pvp"]:
+        return []
+    added = [i for i in new["pvp"] if i not in old["pvp"]]
+    gone = [i for i in old["pvp"] if i not in new["pvp"]]
+    sided = [i for i in new["pvp"] if i in old["pvp"] and new["pvp"][i].get("side") != old["pvp"][i].get("side")]
+    changed = sum(1 for i in new["pvp"] if i in old["pvp"] and new["pvp"][i] != old["pvp"][i]) - len(sided)
+    parts = ["%d %s" % (n, what) for n, what in ((len(added), "new"), (len(gone), "gone"),
+                                                 (len(sided), "of another side now"), (changed, "updated")) if n]
+    lines = ["- What PvP gives: %s (%s)." % (pvp_summary(new["pvp"]), ", ".join(parts))]
+    for i in sided[:20]:
+        side = new["pvp"][i].get("side")
+        lines.append("  - %s: %s" % (item_text(new["items"], int(i)),
+                                     {1: "the Alliance's", 2: "the Horde's"}.get(side, "both sides'")))
+    return lines
+
+
+def write_pvp(data, path):
+    lines = [HEADER.format(what="What PvP gives in WoW Forever (the PvP ranks' rewards, what honor buys, the "
+                                "battlegrounds' factions' rewards) and the side each item is for (lib.pvp, read "
+                                "through GetPvPItem, GetItemSide and IteratePvPItems).",
+                           build=data["build"]),
+             "-- One text, a line an item, in ID order: \"item side rank honor factions\": side 1 the Alliance's, 2 the",
+             "-- Horde's, 0 both sides'; rank the PvP rank it needs (1 .. 14), honor what it costs, 0 for none; factions",
+             "-- the battlegrounds' factions that sell it, the Alliance's first (\"890,889\"), 0 for none.",
+             "-- (it starts with a line break, so that every item's line does)",
+             "lib.pvp = [=[",
+             ""]
+    for item, rec in data["pvp"].items():
+        lines.append("%s %d %d %d %s" % (item, rec.get("side", 0), rec.get("rank", 0), rec.get("honor", 0),
+                                         ",".join(str(f) for f in rec.get("factions", [])) or "0"))
+    lines.append("]=]")
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 def write_drops(data, path):
@@ -375,12 +452,13 @@ def main():
     write_instances(new, os.path.join(REPO, "Data", "Instances.lua"))
     write_names(new, os.path.join(REPO, "Data", "Names.lua"))
     write_drops(new, os.path.join(REPO, "Data", "Drops.lua"))
+    write_pvp(new, os.path.join(REPO, "Data", "PvP.lua"))
     if args.notes:
         with open(args.notes, "w", encoding="utf-8", newline="\n") as f:
             f.write("\n".join(lines) + "\n" if lines else "")
     n_boss = sum(1 for i in new["instances"] for b in i["bosses"] if b["kind"] in ("boss", "rare", "chest"))
-    print("LibForeverLoot data: %d instances, %d bosses, %d items (client build %s)" % (
-        len(new["instances"]), n_boss, len(new["items"]), new["build"]))
+    print("LibForeverLoot data: %d instances, %d bosses, %d items, PvP %s (client build %s)" % (
+        len(new["instances"]), n_boss, len(new["items"]), pvp_summary(new["pvp"]), new["build"]))
     for line in lines:
         print(line)
 
