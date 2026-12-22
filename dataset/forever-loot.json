@@ -57153,6 +57153,7 @@
       249790
      ],
      "encounter": 3337,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3337-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57252,6 +57253,7 @@
       250070
      ],
      "encounter": 3338,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3338-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57349,6 +57351,7 @@
       263564
      ],
      "encounter": 3339,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3339-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57448,6 +57451,7 @@
       257638
      ],
      "encounter": 3340,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3340-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57546,6 +57550,7 @@
       249787
      ],
      "encounter": 3341,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3341-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57644,6 +57649,7 @@
       253861
      ],
      "encounter": 3342,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3342-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57741,6 +57747,7 @@
       250074
      ],
      "encounter": 3343,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3343-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57814,6 +57821,7 @@
       250076
      ],
      "encounter": 3344,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3344-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -57917,6 +57925,7 @@
       250075
      ],
      "encounter": 3345,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3345-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58015,6 +58024,7 @@
       250077
      ],
      "encounter": 3346,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3346-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58085,6 +58095,7 @@
       263143
      ],
      "encounter": 3347,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3347-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58175,6 +58186,7 @@
       250078
      ],
      "encounter": 3348,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3348-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58253,6 +58265,7 @@
       250079
      ],
      "encounter": 3349,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3349-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58426,6 +58439,7 @@
       10184
      ],
      "encounter": 1084,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/1084-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58574,6 +58588,7 @@
       259867
      ],
      "encounter": 3491,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3491-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58641,6 +58656,7 @@
       259866
      ],
      "encounter": 3483,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3483-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58708,6 +58724,7 @@
       259907
      ],
      "encounter": 3484,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3484-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58771,6 +58788,7 @@
       259902
      ],
      "encounter": 3489,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3489-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58838,6 +58856,7 @@
       259904
      ],
      "encounter": 3486,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3486-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58906,6 +58925,7 @@
       259906
      ],
      "encounter": 3485,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3485-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -58972,13 +58992,15 @@
       "ruRU": "Мучения сайаадов",
       "zhCN": "萨亚德的折磨",
       "zhTW": "薩亞德的苦痛"
-     }
+     },
+     "portrait": 2834
     },
     {
      "creatures": [
       259911
      ],
      "encounter": 3487,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3487-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -59016,6 +59038,7 @@
       259912
      ],
      "encounter": 3490,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3490-icon.jpg",
      "kind": "boss",
      "loot": [
       [
@@ -59064,6 +59087,7 @@
       259913
      ],
      "encounter": 3488,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3488-icon.jpg",
      "kind": "boss",
      "loot": [
       [

@@ -51,12 +51,14 @@ data is CC BY 4.0: credit Efficient Games, https://efficient.games). The names a
 - The data without the game, as JSON:
   https://raw.githubusercontent.com/Danpiel/LibForeverLoot/main/dataset/forever-loot.json
   `{ build, instances: [ { map, name, names, lfg, kind, min, max, sizes, bosses: [ { kind, name,
-  names, lang, encounter, creatures, objects, portrait, seen, in_shared, loot: [ [item, chance] ] } ]
+  names, lang, encounter, creatures, objects, portrait, icon, seen, in_shared, loot: [ [item, chance] ] } ]
   } ], drops: { item: [ ["d", creature, chance] | ["o", object, chance], ..., ["w", how many in all]
   ] }, creatures, objects: { id: { name, place: [uiMap, x, y], map, lfg } }, pvp: { item: { side,
   rank, honor, factions } }, items: { id: { name, quality } } }`. A PvP item's `side` is 1 the
   Alliance's, 2 the Horde's, left out for both sides'. `names` are by locale where they differ from English; `min`, `max` are the levels; a
   chance of 0 is not known; a creature's `map` and `lfg` are the instance and wing it's fought inside.
+  `icon` is the address of a picture of a raid boss's face (Warcraft Logs'), for programs outside the
+  game; the Lua records have none, the game draws `portrait` itself.
   The other fields mean what the Lua records' do ([README.md](README.md), "Functions").
 
 ## The API at a glance
