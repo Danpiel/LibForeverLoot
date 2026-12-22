@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.22.2
+
+- New loot: 5 items.
+  - Sunken Temple, Trash: Atal'ai Spaulders (10783)
+  - Dire Maul (East), Isalien: Left Piece of Lord Valthalak's Amulet (21984)
+  - Scholomance, Lorekeeper Polkelt: Invader's Scourgestone (12841)
+  - Scholomance, Ras Frostwhisperer: Human Head of Ras Frostwhisper (13626)
+  - The Barrow Deeps, Umbrinoth: Warhide Vest (278973)
+- Chances updated from players' drops: 281 loot rows.
+- Where else items drop: 2595 items, from 1737 creatures and 459 objects (18 new, 342 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 6453 item references, 6122 items; everything matches.
+
 ## 2026.12.22
 
 - Where else items drop: 2577 items, from 1732 creatures and 457 objects (1 new, 25 updated from players' drops).
