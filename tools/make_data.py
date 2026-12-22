@@ -63,6 +63,46 @@ def lua_value(v):
     raise ValueError("can't write %r" % (v,))
 
 
+def merge_encounters(inst, items):
+    """The instance's bosses, one entry for each encounter: a boss without an encounter whose creatures all
+    are one encounter's is a part of that fight, not one more boss (AllTheThings lists some encounters
+    creature by creature: Torment of the Sayaad's Ravus and Darlissa)."""
+    fights = [b for b in inst["bosses"] if b["kind"] == "boss" and b.get("encounter") and b.get("creatures")]
+    out, parts = [], {}
+    for b in inst["bosses"]:
+        of = []
+        if b["kind"] == "boss" and not b.get("encounter") and b.get("creatures"):
+            of = [f for f in fights if set(b["creatures"]) <= set(f["creatures"])]
+        if len(of) == 1:
+            parts.setdefault(of[0]["encounter"], []).append(b)
+            print("%s: %s is a part of %s (encounter %d), its %s go there" % (
+                inst["name"], b["name"], of[0]["name"], of[0]["encounter"], items_n(len(b["loot"]))))
+        else:
+            out.append(b)
+    return [merge_boss(b, parts[b["encounter"]], items) if b.get("encounter") in parts else b for b in out]
+
+
+def merge_boss(fight, parts, items):
+    """The encounter's boss with its parts' loot: the items it lacks, behind its own of the same quality. An
+    item it has keeps its chance (its loot windows are all its creatures')."""
+    loot = list(fight["loot"])
+    for b in parts:
+        have = {item for item, _ in loot}
+        loot += [row for row in b["loot"] if row[0] not in have]
+
+    def quality(row):
+        q = (items.get(str(row[0])) or {}).get("quality")
+        return 2 if q is None else q
+
+    out = dict(fight, loot=sorted(loot, key=quality, reverse=True))
+    # (in_shared: a boss with no loot of its own, all of it in the instance's shared loot)
+    if loot:
+        out.pop("in_shared", None)
+    elif any(b.get("in_shared") for b in parts):
+        out["in_shared"] = True
+    return out
+
+
 def clean(data):
     """the export as the library keeps it: no emulators' data, nothing with nothing in it"""
     if data.get("emulators", True):
@@ -73,7 +113,7 @@ def clean(data):
     out = []
     for inst in data["instances"]:
         bosses = []
-        for b in inst["bosses"]:
+        for b in merge_encounters(inst, data.get("items", {})):
             for item, chance in b["loot"]:
                 if not isinstance(item, int) or not isinstance(chance, (int, float)) or not 0 <= chance <= 100:
                     raise SystemExit("%s, %s: a loot row that isn't an item and a chance: %r" % (

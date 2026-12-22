@@ -106,6 +106,21 @@ for _, inst in ipairs(instances) do
 		end
 	end
 end
+-- (an encounter of several creatures is one boss: none of them listed as one more, with no encounter)
+for _, inst in ipairs(instances) do
+	local fights = {}
+	for _, boss in ipairs(inst.bosses) do
+		for _, npc in ipairs(boss.kind == "boss" and boss.encounter and boss.creatures or {}) do
+			fights[npc] = boss
+		end
+	end
+	for _, boss in ipairs(inst.bosses) do
+		for _, npc in ipairs(boss.kind == "boss" and not boss.encounter and boss.creatures or {}) do
+			Check(not fights[npc], ("%s, %s (creature %d) is a part of %s"):format(inst.name, boss.name, npc,
+				fights[npc] and fights[npc].name or "?"))
+		end
+	end
+end
 Check(bosses >= 250 and rows >= 1500 and seen >= 800, ("bosses %d, loot rows %d, %d with a chance"):format(bosses, rows, seen))
 
 -- looking things up
