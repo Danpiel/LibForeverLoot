@@ -58548,27 +58548,7 @@
       [
        279036,
        0
-      ]
-     ],
-     "name": "Torment of the Sayaad",
-     "names": {
-      "deDE": "Qual der Sayaad",
-      "esES": "Tormento de los sayaad",
-      "esMX": "Tormento del sayaad",
-      "frFR": "Tourment des Sayaads",
-      "koKR": "세이야드의 고통",
-      "ptBR": "Tormento dos Sayaad",
-      "ruRU": "Мучения сайаадов",
-      "zhCN": "萨亚德的折磨",
-      "zhTW": "薩亞德的苦痛"
-     }
-    },
-    {
-     "creatures": [
-      259906
-     ],
-     "kind": "boss",
-     "loot": [
+      ],
       [
        278556,
        0
@@ -58610,7 +58590,18 @@
        0
       ]
      ],
-     "name": "Darlissa"
+     "name": "Torment of the Sayaad",
+     "names": {
+      "deDE": "Qual der Sayaad",
+      "esES": "Tormento de los sayaad",
+      "esMX": "Tormento del sayaad",
+      "frFR": "Tourment des Sayaads",
+      "koKR": "세이야드의 고통",
+      "ptBR": "Tormento dos Sayaad",
+      "ruRU": "Мучения сайаадов",
+      "zhCN": "萨亚德的折磨",
+      "zhTW": "薩亞德的苦痛"
+     }
     },
     {
      "creatures": [
