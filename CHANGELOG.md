@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026.12.22.3
+
+- New loot: 1 item.
+  - Hyjal Summit, The Wild King: Gray Druid Moose Mount (280603)
+- Where else items drop: 2595 items, from 1737 creatures and 459 objects (25 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71542 and the server's hotfixes): 370 bosses, 38 instances, 6454 item references, 6123 items; everything matches.
+
 ## 2026.12.22.2
 
 - New loot: 5 items.
