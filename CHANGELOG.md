@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.23.3
+
+- Where else items drop: 2624 items, from 1751 creatures and 459 objects (1 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 371 bosses, 38 instances, 6489 item references, 6155 items; everything matches.
+
 ## 2026.12.23.2
 
 - New in Lower Blackrock Spire: Shared, 1 item.
