@@ -133,6 +133,9 @@ say are left out.
 `lfg` (its GroupFinderActivity IDs; none for the new raids the group finder doesn't list),
 `minLevel`, `maxLevel`, `sizes` (group sizes; empty for a new raid nobody has fought yet), `bosses`.
 
+A raid's `bosses` come in the order they're fought (Hyjal Summit's and the Barrow Deeps' as the raid guides walk
+through them: `RAID_ORDER` in `tools/make_data.py`), a dungeon's in the game's own (`DungeonEncounter`'s).
+
 **Boss:** `kind` (`"boss"`, `"rare"`, `"chest"`, `"shared"`: loot two or more of the instance's bosses
 drop, `"trash"`: what only its other creatures drop), `name` (English; `"Shared"` and `"Trash"` for
 those two: name them yourself), `lang` (the language of `name` where the game's English name isn't

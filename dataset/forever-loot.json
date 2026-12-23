@@ -57809,6 +57809,110 @@
     },
     {
      "creatures": [
+      250076
+     ],
+     "encounter": 3344,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3344-icon.jpg",
+     "kind": "boss",
+     "loot": [
+      [
+       278240,
+       66.7
+      ],
+      [
+       278247,
+       66.7
+      ],
+      [
+       278511,
+       33.3
+      ],
+      [
+       279485,
+       33.3
+      ],
+      [
+       272403,
+       0
+      ],
+      [
+       278216,
+       0
+      ],
+      [
+       278217,
+       0
+      ],
+      [
+       278236,
+       0
+      ],
+      [
+       278237,
+       0
+      ],
+      [
+       278238,
+       0
+      ],
+      [
+       278239,
+       0
+      ],
+      [
+       278248,
+       0
+      ],
+      [
+       278250,
+       0
+      ],
+      [
+       278251,
+       0
+      ],
+      [
+       278253,
+       0
+      ],
+      [
+       278270,
+       0
+      ],
+      [
+       278271,
+       0
+      ],
+      [
+       278497,
+       0
+      ],
+      [
+       279484,
+       0
+      ],
+      [
+       279486,
+       0
+      ]
+     ],
+     "name": "Ancient of Decay",
+     "names": {
+      "deDE": "Urtum des Verfalls",
+      "esES": "Anciano de la Descomposición",
+      "esMX": "Anciano de la descomposición",
+      "frFR": "Ancien de la putréfaction",
+      "koKR": "부패의 고대정령",
+      "ptBR": "Anciente da Decomposição",
+      "ruRU": "Древо Гниения",
+      "zhCN": "腐朽古树",
+      "zhTW": "腐朽古樹"
+     },
+     "portrait": 137771,
+     "seen": 3
+    },
+    {
+     "creatures": [
       250070
      ],
      "encounter": 3338,
@@ -57902,6 +58006,174 @@
      },
      "portrait": 140148,
      "seen": 3
+    },
+    {
+     "creatures": [
+      250075
+     ],
+     "encounter": 3345,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3345-icon.jpg",
+     "kind": "boss",
+     "loot": [
+      [
+       278228,
+       100.0
+      ],
+      [
+       278430,
+       100.0
+      ],
+      [
+       278428,
+       0
+      ],
+      [
+       278431,
+       0
+      ],
+      [
+       278432,
+       0
+      ],
+      [
+       278433,
+       0
+      ],
+      [
+       278434,
+       0
+      ],
+      [
+       278435,
+       0
+      ],
+      [
+       278436,
+       0
+      ],
+      [
+       278438,
+       0
+      ],
+      [
+       278439,
+       0
+      ],
+      [
+       278440,
+       0
+      ],
+      [
+       278441,
+       0
+      ],
+      [
+       278442,
+       0
+      ],
+      [
+       278504,
+       0
+      ],
+      [
+       278545,
+       0
+      ],
+      [
+       279491,
+       0
+      ],
+      [
+       279492,
+       0
+      ],
+      [
+       280206,
+       0
+      ]
+     ],
+     "name": "Gharalis the Abyssal",
+     "names": {
+      "deDE": "Gharalis der Abgründige",
+      "esES": "Gharalis el Abisal",
+      "esMX": "Gharalis, el Abisal",
+      "frFR": "Gharalis l’Abyssal",
+      "koKR": "심연의 가랄리스",
+      "ptBR": "Gharalis, o Abissal",
+      "ruRU": "Гаралис Пучинный",
+      "zhCN": "深渊者加拉里斯",
+      "zhTW": "『深淵』嘉拉利斯"
+     },
+     "portrait": 138177,
+     "seen": 1
+    },
+    {
+     "creatures": [
+      250077
+     ],
+     "encounter": 3346,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3346-icon.jpg",
+     "kind": "boss",
+     "loot": [
+      [
+       278453,
+       100.0
+      ],
+      [
+       279028,
+       100.0
+      ],
+      [
+       278229,
+       0
+      ],
+      [
+       278445,
+       0
+      ],
+      [
+       278449,
+       0
+      ],
+      [
+       278450,
+       0
+      ],
+      [
+       278463,
+       0
+      ],
+      [
+       278474,
+       0
+      ],
+      [
+       278505,
+       0
+      ],
+      [
+       279029,
+       0
+      ],
+      [
+       279030,
+       0
+      ]
+     ],
+     "name": "Kathris the Haunted",
+     "names": {
+      "deDE": "Kathris die Verwunschene",
+      "esES": "Kathris el Embrujado",
+      "esMX": "Kathris, la Atormentada",
+      "frFR": "Kathris la Hantée",
+      "koKR": "귀신 들린 카스리스",
+      "ptBR": "Kathris, a Assombrada",
+      "ruRU": "Катрис Одержимая",
+      "zhCN": "鬼影缠身的卡斯里斯",
+      "zhTW": "陰森的卡思莉絲"
+     },
+     "portrait": 136184,
+     "seen": 1
     },
     {
      "creatures": [
@@ -58378,278 +58650,6 @@
       "zhTW": "追蹤者靜風"
      },
      "portrait": 136167
-    },
-    {
-     "creatures": [
-      250076
-     ],
-     "encounter": 3344,
-     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3344-icon.jpg",
-     "kind": "boss",
-     "loot": [
-      [
-       278240,
-       66.7
-      ],
-      [
-       278247,
-       66.7
-      ],
-      [
-       278511,
-       33.3
-      ],
-      [
-       279485,
-       33.3
-      ],
-      [
-       272403,
-       0
-      ],
-      [
-       278216,
-       0
-      ],
-      [
-       278217,
-       0
-      ],
-      [
-       278236,
-       0
-      ],
-      [
-       278237,
-       0
-      ],
-      [
-       278238,
-       0
-      ],
-      [
-       278239,
-       0
-      ],
-      [
-       278248,
-       0
-      ],
-      [
-       278250,
-       0
-      ],
-      [
-       278251,
-       0
-      ],
-      [
-       278253,
-       0
-      ],
-      [
-       278270,
-       0
-      ],
-      [
-       278271,
-       0
-      ],
-      [
-       278497,
-       0
-      ],
-      [
-       279484,
-       0
-      ],
-      [
-       279486,
-       0
-      ]
-     ],
-     "name": "Ancient of Decay",
-     "names": {
-      "deDE": "Urtum des Verfalls",
-      "esES": "Anciano de la Descomposición",
-      "esMX": "Anciano de la descomposición",
-      "frFR": "Ancien de la putréfaction",
-      "koKR": "부패의 고대정령",
-      "ptBR": "Anciente da Decomposição",
-      "ruRU": "Древо Гниения",
-      "zhCN": "腐朽古树",
-      "zhTW": "腐朽古樹"
-     },
-     "portrait": 137771,
-     "seen": 3
-    },
-    {
-     "creatures": [
-      250075
-     ],
-     "encounter": 3345,
-     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3345-icon.jpg",
-     "kind": "boss",
-     "loot": [
-      [
-       278228,
-       100.0
-      ],
-      [
-       278430,
-       100.0
-      ],
-      [
-       278428,
-       0
-      ],
-      [
-       278431,
-       0
-      ],
-      [
-       278432,
-       0
-      ],
-      [
-       278433,
-       0
-      ],
-      [
-       278434,
-       0
-      ],
-      [
-       278435,
-       0
-      ],
-      [
-       278436,
-       0
-      ],
-      [
-       278438,
-       0
-      ],
-      [
-       278439,
-       0
-      ],
-      [
-       278440,
-       0
-      ],
-      [
-       278441,
-       0
-      ],
-      [
-       278442,
-       0
-      ],
-      [
-       278504,
-       0
-      ],
-      [
-       278545,
-       0
-      ],
-      [
-       279491,
-       0
-      ],
-      [
-       279492,
-       0
-      ],
-      [
-       280206,
-       0
-      ]
-     ],
-     "name": "Gharalis the Abyssal",
-     "names": {
-      "deDE": "Gharalis der Abgründige",
-      "esES": "Gharalis el Abisal",
-      "esMX": "Gharalis, el Abisal",
-      "frFR": "Gharalis l’Abyssal",
-      "koKR": "심연의 가랄리스",
-      "ptBR": "Gharalis, o Abissal",
-      "ruRU": "Гаралис Пучинный",
-      "zhCN": "深渊者加拉里斯",
-      "zhTW": "『深淵』嘉拉利斯"
-     },
-     "portrait": 138177,
-     "seen": 1
-    },
-    {
-     "creatures": [
-      250077
-     ],
-     "encounter": 3346,
-     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3346-icon.jpg",
-     "kind": "boss",
-     "loot": [
-      [
-       278453,
-       100.0
-      ],
-      [
-       279028,
-       100.0
-      ],
-      [
-       278229,
-       0
-      ],
-      [
-       278445,
-       0
-      ],
-      [
-       278449,
-       0
-      ],
-      [
-       278450,
-       0
-      ],
-      [
-       278463,
-       0
-      ],
-      [
-       278474,
-       0
-      ],
-      [
-       278505,
-       0
-      ],
-      [
-       279029,
-       0
-      ],
-      [
-       279030,
-       0
-      ]
-     ],
-     "name": "Kathris the Haunted",
-     "names": {
-      "deDE": "Kathris die Verwunschene",
-      "esES": "Kathris el Embrujado",
-      "esMX": "Kathris, la Atormentada",
-      "frFR": "Kathris la Hantée",
-      "koKR": "귀신 들린 카스리스",
-      "ptBR": "Kathris, a Assombrada",
-      "ruRU": "Катрис Одержимая",
-      "zhCN": "鬼影缠身的卡斯里斯",
-      "zhTW": "陰森的卡思莉絲"
-     },
-     "portrait": 136184,
-     "seen": 1
     },
     {
      "creatures": [
@@ -59235,70 +59235,70 @@
     },
     {
      "creatures": [
-      259866
+      259904
      ],
-     "encounter": 3483,
-     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3483-icon.jpg",
+     "encounter": 3486,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3486-icon.jpg",
      "kind": "boss",
      "loot": [
       [
-       278930,
-       66.7
+       278668,
+       100.0
       ],
       [
-       278661,
-       33.3
-      ],
-      [
-       278667,
+       278669,
        0
       ],
       [
-       278927,
+       278947,
        0
       ],
       [
-       278928,
+       278958,
        0
       ],
       [
-       278929,
+       278959,
        0
       ],
       [
-       278931,
+       278960,
        0
       ],
       [
-       278932,
+       278961,
        0
       ],
       [
-       278933,
+       278962,
        0
       ],
       [
-       279495,
+       278963,
        0
       ],
       [
-       277178,
+       279497,
+       0
+      ],
+      [
+       277175,
        100.0
       ]
      ],
-     "name": "Well of Sorrow",
+     "name": "Elder Tangleclaw",
      "names": {
-      "deDE": "Brunnen des Kummers",
-      "esES": "Pozo de lamentos",
-      "esMX": "Pozo de lamento",
-      "frFR": "Puits du chagrin",
-      "koKR": "슬픔의 샘",
-      "ptBR": "Poço dos Lamentos",
-      "ruRU": "Купель скорби",
-      "zhCN": "悲伤之井",
-      "zhTW": "悲傷之井"
+      "deDE": "Ältester Tangleclaw",
+      "esES": "Anciano Garranudo",
+      "esMX": "Anciano Zarpanudo",
+      "frFR": "Ancien Griffe-nouée",
+      "koKR": "장로 얽힌발톱",
+      "ptBR": "Ancião Garrosca",
+      "ruRU": "Старейшина Чащекоготь",
+      "zhCN": "长者纠爪",
+      "zhTW": "纏爪長者"
      },
-     "portrait": 144287,
+     "portrait": 145087,
      "seen": 3
     },
     {
@@ -59435,71 +59435,109 @@
     },
     {
      "creatures": [
-      259904
+      259866
      ],
-     "encounter": 3486,
-     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3486-icon.jpg",
+     "encounter": 3483,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3483-icon.jpg",
      "kind": "boss",
      "loot": [
       [
-       278668,
-       100.0
+       278930,
+       66.7
       ],
       [
-       278669,
+       278661,
+       33.3
+      ],
+      [
+       278667,
        0
       ],
       [
-       278947,
+       278927,
        0
       ],
       [
-       278958,
+       278928,
        0
       ],
       [
-       278959,
+       278929,
        0
       ],
       [
-       278960,
+       278931,
        0
       ],
       [
-       278961,
+       278932,
        0
       ],
       [
-       278962,
+       278933,
        0
       ],
       [
-       278963,
+       279495,
        0
       ],
       [
-       279497,
-       0
-      ],
-      [
-       277175,
+       277178,
        100.0
       ]
      ],
-     "name": "Elder Tangleclaw",
+     "name": "Well of Sorrow",
      "names": {
-      "deDE": "Ältester Tangleclaw",
-      "esES": "Anciano Garranudo",
-      "esMX": "Anciano Zarpanudo",
-      "frFR": "Ancien Griffe-nouée",
-      "koKR": "장로 얽힌발톱",
-      "ptBR": "Ancião Garrosca",
-      "ruRU": "Старейшина Чащекоготь",
-      "zhCN": "长者纠爪",
-      "zhTW": "纏爪長者"
+      "deDE": "Brunnen des Kummers",
+      "esES": "Pozo de lamentos",
+      "esMX": "Pozo de lamento",
+      "frFR": "Puits du chagrin",
+      "koKR": "슬픔의 샘",
+      "ptBR": "Poço dos Lamentos",
+      "ruRU": "Купель скорби",
+      "zhCN": "悲伤之井",
+      "zhTW": "悲傷之井"
      },
-     "portrait": 145087,
+     "portrait": 144287,
      "seen": 3
+    },
+    {
+     "creatures": [
+      259911
+     ],
+     "encounter": 3487,
+     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3487-icon.jpg",
+     "kind": "boss",
+     "loot": [
+      [
+       278937,
+       0
+      ],
+      [
+       278940,
+       0
+      ],
+      [
+       278941,
+       0
+      ],
+      [
+       278975,
+       0
+      ]
+     ],
+     "name": "Del'lynar Songwood",
+     "names": {
+      "deDE": "Del'lynar Sangholz",
+      "esES": "Del'lynar Melomadera",
+      "esMX": "Del'lynar Xilocanto",
+      "frFR": "Del’lynar Chantebois",
+      "koKR": "델리나르 송우드",
+      "ptBR": "Del'lynar Cantadeira",
+      "ruRU": "Дел'линар Лесная Песнь",
+      "zhCN": "德利纳尔·歌木",
+      "zhTW": "德萊納‧歌木"
+     }
     },
     {
      "creatures": [
@@ -59576,44 +59614,6 @@
       "zhTW": "薩亞德的苦痛"
      },
      "portrait": 2834
-    },
-    {
-     "creatures": [
-      259911
-     ],
-     "encounter": 3487,
-     "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3487-icon.jpg",
-     "kind": "boss",
-     "loot": [
-      [
-       278937,
-       0
-      ],
-      [
-       278940,
-       0
-      ],
-      [
-       278941,
-       0
-      ],
-      [
-       278975,
-       0
-      ]
-     ],
-     "name": "Del'lynar Songwood",
-     "names": {
-      "deDE": "Del'lynar Sangholz",
-      "esES": "Del'lynar Melomadera",
-      "esMX": "Del'lynar Xilocanto",
-      "frFR": "Del’lynar Chantebois",
-      "koKR": "델리나르 송우드",
-      "ptBR": "Del'lynar Cantadeira",
-      "ruRU": "Дел'линар Лесная Песнь",
-      "zhCN": "德利纳尔·歌木",
-      "zhTW": "德萊納‧歌木"
-     }
     },
     {
      "creatures": [

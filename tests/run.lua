@@ -297,6 +297,17 @@ Check(not LFL.pvp:find("\n1885 ", 1, true) or LFL:GetItemSide(1885) == nil or LF
 local hyjal = LFL:GetInstancesForMap(2981)
 hyjal = hyjal and hyjal[1]
 Check(hyjal and hyjal.kind == "raid" and #hyjal.lfg == 0, "Hyjal Summit: a raid the group finder doesn't list")
+-- (the raids' bosses in the order they're fought, not the game's: tools/make_data.py, RAID_ORDER)
+for map, order in pairs({
+	[2981] = { 3337, 3344, 3338, 3345, 3346, 3339, 3340, 3341, 3342, 3343, 3347, 3348, 3349 },
+	[3052] = { 3491, 3486, 3484, 3489, 3483, 3487, 3485, 3490, 3488 },
+}) do
+	local raid = LFL:GetInstancesForMap(map)[1]
+	for i, encounter in ipairs(order) do
+		Check(raid.bosses[i].encounter == encounter, ("%s: boss %d is encounter %d, not %s"):format(
+			raid.name, i, encounter, tostring(raid.bosses[i].encounter)))
+	end
+end
 local bandalar = LFL:GetBossByEncounter(3337)
 Check(bandalar and bandalar.name == "Bandalar, Summit Guardian" and not bandalar.lang, "a hotfixed boss's English name")
 if locale == "ruRU" then
