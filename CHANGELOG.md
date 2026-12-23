@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026.12.23.4
+
+- Hyjal Summit: the bosses in another order: Bandalar, Ancient of Decay, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Time-Lost Battalion, Sylvestris Dusksong, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, The Wild King.
+- Hyjal Summit: Bandalar, before Bandalar, Summit Guardian.
+- Hyjal Summit: Sylvestris Dusksong, before Sylvestris and Stormwraith.
+- Hyjal Summit: Anara Chillwind, before Priestess of the Eclipse.
+- Hyjal Summit: Elder Minderel, before The Restoration of Ala'ro.
+- The Barrow Deeps: the bosses in another order: Chillhowl, Elder Tangleclaw, Amethrax, Khalith the Dreadspinner, Well of Sorrow, Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow, Umbrinoth.
+- The Barrow Deeps: Ravus and Darlissa, before Torment of the Sayaad.
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 371 bosses, 38 instances, 6489 item references, 6155 items; everything matches.
+
 ## 2026.12.23.3
 
 - Where else items drop: 2624 items, from 1751 creatures and 459 objects (1 updated from players' drops).
