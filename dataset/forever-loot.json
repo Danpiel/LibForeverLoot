@@ -57712,6 +57712,10 @@
       249790
      ],
      "encounter": 3337,
+     "game_name": "Bandalar, Summit Guardian",
+     "game_names": {
+      "ruRU": "Бандалар Страж Пика"
+     },
      "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3337-icon.jpg",
      "kind": "boss",
      "loot": [
@@ -57792,7 +57796,7 @@
        0
       ]
      ],
-     "name": "Bandalar, Summit Guardian",
+     "name": "Bandalar",
      "names": {
       "deDE": "Bandalar, Hüter des Gipfels",
       "esES": "Bandalar, Guardián de la Cima",
@@ -57800,7 +57804,7 @@
       "frFR": "Bandalar, gardien du sommet",
       "koKR": "정상의 수호자 반달라",
       "ptBR": "Bandalar, Guardião do Cume",
-      "ruRU": "Бандалар Страж Пика",
+      "ruRU": "Бандалар",
       "zhCN": "班达拉尔，巅峰守卫",
       "zhTW": "『峰頂守護者』邦達拉爾"
      },
@@ -58282,6 +58286,10 @@
       257638
      ],
      "encounter": 3340,
+     "game_name": "Sylvestris and Stormwraith",
+     "game_names": {
+      "ruRU": "Сильвестра и Гиблошторм"
+     },
      "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3340-icon.jpg",
      "kind": "boss",
      "loot": [
@@ -58362,7 +58370,7 @@
        0
       ]
      ],
-     "name": "Sylvestris and Stormwraith",
+     "name": "Sylvestris Dusksong",
      "names": {
       "deDE": "Sylvestris und Sturmgeist",
       "esES": "Sylvestris y Tormentánima",
@@ -58370,7 +58378,7 @@
       "frFR": "Sylvestris et Voltombre",
       "koKR": "실베스트리스와 폭풍망령",
       "ptBR": "Sylvestris e Aparição da Tempestade",
-      "ruRU": "Сильвестра и Гиблошторм",
+      "ruRU": "Сильвестра Сумрачная Песня",
       "zhCN": "希尔维斯翠丝与风暴怨灵",
       "zhTW": "席兒維絲翠與暴風怨靈"
      },
@@ -58382,6 +58390,10 @@
       249787
      ],
      "encounter": 3341,
+     "game_name": "Priestess of the Eclipse",
+     "game_names": {
+      "ruRU": "Жрица Затмения"
+     },
      "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3341-icon.jpg",
      "kind": "boss",
      "loot": [
@@ -58462,7 +58474,7 @@
        0
       ]
      ],
-     "name": "Priestess of the Eclipse",
+     "name": "Anara Chillwind",
      "names": {
       "deDE": "Priesterin der Finsternis",
       "esES": "Sacerdotisa del Eclipse",
@@ -58470,7 +58482,7 @@
       "frFR": "Prêtresse de l’éclipse",
       "koKR": "월식의 여사제",
       "ptBR": "Sacerdotisa do Eclipse",
-      "ruRU": "Жрица Затмения",
+      "ruRU": "Анара Холодный Ветер",
       "zhCN": "月蚀女祭司",
       "zhTW": "月蝕女祭司"
      },
@@ -58482,6 +58494,10 @@
       253861
      ],
      "encounter": 3342,
+     "game_name": "The Restoration of Ala'ro",
+     "game_names": {
+      "ruRU": "Восстановление Ала'ро"
+     },
      "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3342-icon.jpg",
      "kind": "boss",
      "loot": [
@@ -58562,7 +58578,7 @@
        0
       ]
      ],
-     "name": "The Restoration of Ala'ro",
+     "name": "Elder Minderel",
      "names": {
       "deDE": "Die Wiederherstellung von Ala'ro",
       "esES": "El renacer de Ala'ro",
@@ -58570,7 +58586,7 @@
       "frFR": "La restauration d’Ala’ro",
       "koKR": "알라로의 회복",
       "ptBR": "A Restauração de Ala'ro",
-      "ruRU": "Восстановление Ала'ро",
+      "ruRU": "Старейшина Миндерел",
       "zhCN": "阿拉罗的复苏",
       "zhTW": "阿萊洛的恢復"
      },
@@ -59506,6 +59522,9 @@
       259911
      ],
      "encounter": 3487,
+     "game_names": {
+      "ruRU": "Дел'линар Лесная Песнь"
+     },
      "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3487-icon.jpg",
      "kind": "boss",
      "loot": [
@@ -59534,7 +59553,7 @@
       "frFR": "Del’lynar Chantebois",
       "koKR": "델리나르 송우드",
       "ptBR": "Del'lynar Cantadeira",
-      "ruRU": "Дел'линар Лесная Песнь",
+      "ruRU": "Дел'линар Поющее Древо",
       "zhCN": "德利纳尔·歌木",
       "zhTW": "德萊納‧歌木"
      }
@@ -59545,6 +59564,10 @@
       259906
      ],
      "encounter": 3485,
+     "game_name": "Torment of the Sayaad",
+     "game_names": {
+      "ruRU": "Мучения сайаадов"
+     },
      "icon": "https://assets.rpglogs.com/img/warcraft/bosses/3485-icon.jpg",
      "kind": "boss",
      "loot": [
@@ -59601,7 +59624,7 @@
        0
       ]
      ],
-     "name": "Torment of the Sayaad",
+     "name": "Ravus and Darlissa",
      "names": {
       "deDE": "Qual der Sayaad",
       "esES": "Tormento de los sayaad",
@@ -59609,7 +59632,7 @@
       "frFR": "Tourment des Sayaads",
       "koKR": "세이야드의 고통",
       "ptBR": "Tormento dos Sayaad",
-      "ruRU": "Мучения сайаадов",
+      "ruRU": "Равий и Дарлисса",
       "zhCN": "萨亚德的折磨",
       "zhTW": "薩亞德的苦痛"
      },
