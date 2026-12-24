@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.24
+
+- Where else items drop: 2624 items, from 1752 creatures and 459 objects (28 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 371 bosses, 38 instances, 6489 item references, 6155 items; everything matches.
+
 ## 2026.12.23.4
 
 - Hyjal Summit: the bosses in another order: Bandalar, Ancient of Decay, Old Gloomlurker, Gharalis the Abyssal, Kathris the Haunted, Time-Lost Battalion, Sylvestris Dusksong, Anara Chillwind, Elder Minderel, Tracker Stillwind, Council of Thorns, Nythus the Dreambound, The Wild King.
