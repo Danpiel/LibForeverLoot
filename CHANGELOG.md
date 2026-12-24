@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026.12.24.2
+
+- New in Scarlet Monastery - Library: Shared, 1 item.
+- New in Upper Blackrock Spire: Shared, 1 item.
+- Gone from Hyjal Summit: Shared.
+- New loot: 5 items.
+  - Razorfen Downs, Shared: Pattern: Frothing Cord (254040)
+  - Lower Blackrock Spire, Trash: Formula: Enchant 2H Weapon - Superior Impact (16247)
+  - Hyjal Summit, Nythus the Dreambound: Dreamless Sky Epaulets (278441)
+  - Hyjal Summit, Nythus the Dreambound: Warplate of Burden (278452)
+  - Hyjal Summit, Council of Thorns: Legplates of Predatory Instinct (278411)
+- Loot gone: 4 items.
+  - Scarlet Monastery - Library, Houndmaster Loksey: Blueprint: Trapper's Workbench (273109)
+  - Upper Blackrock Spire, The Beast: Blueprint: Trapper's Workbench (273109)
+  - Hyjal Summit, Tracker Stillwind: Legplates of Predatory Instinct (278411)
+  - Hyjal Summit, Gharalis the Abyssal: Dreamless Sky Epaulets (278441)
+- Chances updated from players' drops: 339 loot rows.
+- Where else items drop: 2644 items, from 1759 creatures and 464 objects (20 new, 359 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 372 bosses, 38 instances, 6511 item references, 6170 items; everything matches.
+
 ## 2026.12.24
 
 - Where else items drop: 2624 items, from 1752 creatures and 459 objects (28 updated from players' drops).
