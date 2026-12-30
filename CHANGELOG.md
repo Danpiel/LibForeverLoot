@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.30.3
+
+- Where else items drop: 2720 items, from 1798 creatures and 473 objects (21 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6616 item references, 6266 items; everything matches.
+
 ## 2026.12.30.2
 
 - New in Zul'Farrak: Shared, 1 item.
