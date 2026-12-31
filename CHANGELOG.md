@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026.12.31.2
+
+- New loot: 3 items.
+  - Shadowfang Keep, Shared: Pattern: Totemic Leather Pants (252795)
+  - Shadowfang Keep, Shared: Pattern: Filigreed Silky Leggings (253940)
+  - Onyxia's Lair, Onyxia: Dalewind Trousers (13008)
+- Loot gone: 1 item.
+  - Shadowfang Keep, Deathsworn Captain: Pattern: Totemic Leather Pants (252795)
+- Chances updated from players' drops: 44 loot rows.
+- Where else items drop: 2736 items, from 1810 creatures and 478 objects (13 new, 134 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6634 item references, 6283 items; everything matches.
+
 ## 2026.12.31
 
 - Where else items drop: 2723 items, from 1800 creatures and 474 objects (3 new, 58 updated from players' drops).
