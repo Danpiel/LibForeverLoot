@@ -1,5 +1,37 @@
 # Changelog
 
+## 2027.01.02.3
+
+- Gone from Hyjal Summit: Sylvestris Dusksong.
+- Gone from Hyjal Summit: Shared.
+- New loot: 21 items.
+  - Hyjal Summit, Sylvestris Dusksong: Eskhandar's Right Claw (18203)
+  - Hyjal Summit, Sylvestris Dusksong: Belt of Restorative Gales (278272)
+  - Hyjal Summit, Sylvestris Dusksong: Thundercrest Pauldrons (278297)
+  - Hyjal Summit, Sylvestris Dusksong: Great-Horn Gauntlets (278537)
+  - Hyjal Summit, Sylvestris Dusksong: Featherstorm Longbow (278219)
+  - Hyjal Summit, Sylvestris Dusksong: Stormwraith's Talon (278220)
+  - Hyjal Summit, Sylvestris Dusksong: Roostkeeper's Visage (278273)
+  - Hyjal Summit, Sylvestris Dusksong: Summitrider Footpads (278274)
+  - Hyjal Summit, Sylvestris Dusksong: Cuirass of the Broken Oath (278275)
+  - Hyjal Summit, Sylvestris Dusksong: Huntmaster's Gauntlets (278277)
+  - Hyjal Summit, Sylvestris Dusksong: Libram of the Wild Sky (278278)
+  - Hyjal Summit, Sylvestris Dusksong: Tempestwing Circlet (278280)
+  - Hyjal Summit, Sylvestris Dusksong: Dusksong Dungarees (278294)
+  - Hyjal Summit, Sylvestris Dusksong: Girdle of Soothing Winds (278295)
+  - Hyjal Summit, Sylvestris Dusksong: Aerieguard Breastplate (278296)
+  - Hyjal Summit, Sylvestris Dusksong: Skywarden Pendant (278298)
+  - Hyjal Summit, Sylvestris Dusksong: Shockseed Amulet (278546)
+  - Hyjal Summit, Sylvestris Dusksong: Nighthunt Signet (278547)
+  - Hyjal Summit, Council of Thorns: Legplates of Predatory Instinct (278411)
+  - Hyjal Summit, Council of Thorns: Astralthorn Dagger (278454)
+  - Hyjal Summit, Council of Thorns: Footpads of the Sisterhood (278522)
+- Loot gone: 1 item.
+  - Hyjal Summit, Tracker Stillwind: Legplates of Predatory Instinct (278411)
+- Chances updated from players' drops: 6 loot rows.
+- Where else items drop: 2831 items, from 1850 creatures and 490 objects (6 gone).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 373 bosses, 38 instances, 6742 item references, 6376 items; everything matches.
+
 ## 2027.01.02.2
 
 - New loot: 12 items.
