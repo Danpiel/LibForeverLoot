@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027.01.02
+
+- Where else items drop: 2810 items, from 1842 creatures and 486 objects (2 new, 24 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6714 item references, 6346 items; everything matches.
+
 ## 2027.01.01
 
 - New loot: 9 items.
