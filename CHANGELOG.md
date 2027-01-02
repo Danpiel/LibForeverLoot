@@ -1,5 +1,30 @@
 # Changelog
 
+## 2027.01.02.2
+
+- New loot: 12 items.
+  - Razorfen Downs, Shared: Plans: Prefect's Boots (251401)
+  - Scarlet Monastery - Cathedral, Shared: Pattern: Skycaller's Leather Shoes (252846)
+  - Scarlet Monastery - Cathedral, Shared: Pattern: Radiant Cord (254048)
+  - Uldaman, Galgann Firehammer: Pattern: Stalker's Mail Boots (252896)
+  - Uldaman, Shared: Plans: Prefect's Boots (251401)
+  - Uldaman, Shared: Pattern: Skycaller's Leather Shoes (252846)
+  - Uldaman, Shared: Plans: Officer's Boots (251398)
+  - Uldaman, Shared: Pattern: Radiant Cord (254048)
+  - Uldaman, Shared: Pattern: Fiery Gloves (254100)
+  - Uldaman, Archaedas: Plans: Warder's Gloves (251405)
+  - Uldaman, Ancient Stone Keeper: Pattern: Skycaller's Mail Boots (252897)
+  - Blackrock Depths, Shared: Pattern: Fiery Gloves (254100)
+- Loot gone: 5 items.
+  - Razorfen Downs, Amnennar the Coldbringer: Plans: Prefect's Boots (251401)
+  - Scarlet Monastery - Cathedral, High Inquisitor Whitemane: Pattern: Skycaller's Leather Shoes (252846)
+  - Scarlet Monastery - Cathedral, High Inquisitor Whitemane: Pattern: Radiant Cord (254048)
+  - Uldaman, Obsidian Sentinel: Plans: Officer's Boots (251398)
+  - Blackrock Depths, Pyromancer Loregrain: Pattern: Fiery Gloves (254100)
+- Chances updated from players' drops: 322 loot rows.
+- Where else items drop: 2837 items, from 1851 creatures and 490 objects (27 new, 371 updated from players' drops).
+- Checked against WoW Forever's own data (client build 1.60.1.71619 and the server's hotfixes): 375 bosses, 38 instances, 6748 item references, 6376 items; everything matches.
+
 ## 2027.01.02
 
 - Where else items drop: 2810 items, from 1842 creatures and 486 objects (2 new, 24 updated from players' drops).
